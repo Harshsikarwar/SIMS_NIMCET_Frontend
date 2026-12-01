@@ -18,6 +18,12 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
    creates the account if the email is new, and sets the HttpOnly cookies. */
 const GOOGLE_LOGIN_PATH = "/api/auth/google/";
 
+/* Seconds the user must wait before asking for another OTP */
+const RESEND_SECONDS = 60;
+
+const formatTime = (totalSeconds: number) =>
+  `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
+
 type ApiResponse = {
   detail?: string;
   message?: string;
@@ -51,6 +57,51 @@ const floaters: Array<{ s: string; x: number; y: number; size: number; delay: nu
   { s: "θ", x: 30, y: 34, size: 28, delay: 2.9 },
 ];
 
+
+/* ---------- Error messages ----------
+   Django REST Framework sends errors in many shapes, for example
+   { "detail": "..." }, { "email": ["..."] } or { "non_field_errors": ["..."] }.
+   This reads all of them so the real reason is shown instead of a generic message. */
+const NETWORK_ERROR_MESSAGE =
+  "Cannot reach the server. Please check your internet connection and try again.";
+
+function collectMessages(value: unknown, out: string[] = [], depth = 0): string[] {
+  if (value == null || depth > 3) return out;
+  if (typeof value === "string") {
+    if (value.trim()) out.push(value.trim());
+  } else if (Array.isArray(value)) {
+    value.forEach((item) => collectMessages(item, out, depth + 1));
+  } else if (typeof value === "object") {
+    Object.values(value as Record<string, unknown>).forEach((item) =>
+      collectMessages(item, out, depth + 1)
+    );
+  }
+  return out;
+}
+
+function extractMessage(data: unknown, status: number, fallback?: string): string {
+  if (data && typeof data === "object") {
+    const record = data as Record<string, unknown>;
+
+    for (const key of ["detail", "message", "error"]) {
+      const value = record[key];
+      if (typeof value === "string" && value.trim()) return value.trim();
+    }
+
+    const messages = Array.from(new Set(collectMessages(record)));
+    if (messages.length) return messages.slice(0, 2).join(" ");
+  }
+
+  if (fallback) return fallback;
+  if (status === 400) return "Please check the details you entered and try again.";
+  if (status === 401) return "Your credentials are not valid.";
+  if (status === 403) return "You do not have permission to do this.";
+  if (status === 404) return "This service was not found. Please contact support.";
+  if (status === 429) return "Too many attempts. Please wait a moment and try again.";
+  if (status >= 500) return "The server had a problem. Please try again shortly.";
+  return `Request failed (${status}). Please try again.`;
+}
+
 export default function Signup() {
   const router = useRouter();
 
@@ -67,35 +118,72 @@ export default function Signup() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  // Resend OTP timer. resendAt is the time (ms) when resending is allowed again.
+  const [resendAt, setResendAt] = useState<number | null>(null);
+  const [now, setNow] = useState(0);
+  const [otpEmail, setOtpEmail] = useState("");
+
   const [gsiLoaded, setGsiLoaded] = useState(false);
   const [googleReady, setGoogleReady] = useState(false);
   const googleBtnRef = useRef<HTMLDivElement | null>(null);
+
+  // Tick every half second while the resend timer is running. It compares real
+  // clock time, so the countdown stays correct even if the tab was in the background.
+  useEffect(() => {
+    if (resendAt === null) return;
+
+    const id = window.setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      if (current >= resendAt) window.clearInterval(id);
+    }, 500);
+
+    return () => window.clearInterval(id);
+  }, [resendAt]);
+
+  const secondsLeft =
+    resendAt === null ? 0 : Math.max(0, Math.ceil((resendAt - now) / 1000));
+
+  // True while the timer is running for the email the OTP was sent to
+  const waitingForSameEmail =
+    secondsLeft > 0 && email.trim().toLowerCase() === otpEmail;
 
   // Common API request function
   const request = async (
     endpoint: string,
     payload: object
   ): Promise<ApiResponse> => {
-    const response = await fetch(`${API_URL}${endpoint}`, {
-      method: "POST",
-      credentials: "include",
-      cache: "no-store",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+    let response: Response;
 
-    const data: ApiResponse = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(
-        data.detail || data.message || "Something went wrong."
-      );
+    try {
+      response = await fetch(`${API_URL}${endpoint}`, {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      throw new Error(NETWORK_ERROR_MESSAGE);
     }
 
-    return data;
+    // Read the body as text first so an HTML error page never breaks parsing
+    const raw = await response.text();
+    let data: unknown = {};
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch {
+      data = {};
+    }
+
+    if (!response.ok) {
+      throw new Error(extractMessage(data, response.status));
+    }
+
+    return data as ApiResponse;
   };
 
   // Send OTP
@@ -115,12 +203,23 @@ export default function Signup() {
       return;
     }
 
+    if (secondsLeft > 0 && normalizedEmail === otpEmail) {
+      setError(`Please wait ${secondsLeft}s before requesting another OTP.`);
+      return;
+    }
+
     setLoading(true);
 
     try {
       const data = await request("/api/auth/resend-otp/", {
         email: normalizedEmail,
       });
+
+      // Start the 60 second resend timer
+      const startedAt = Date.now();
+      setNow(startedAt);
+      setResendAt(startedAt + RESEND_SECONDS * 1000);
+      setOtpEmail(normalizedEmail);
 
       setOtpSent(true);
 
@@ -157,6 +256,7 @@ export default function Signup() {
       setEmailVerified(true);
       setOtpSent(false);
       setOtp("");
+      setResendAt(null);
 
       setMessage(
         data.detail || data.message || "Email verified successfully."
@@ -430,7 +530,11 @@ export default function Signup() {
                       ? handleVerifyOTP
                       : handleSendOTP
                 }
-                disabled={loading || emailVerified}
+                disabled={
+                  loading ||
+                  emailVerified ||
+                  (!otpSent && waitingForSameEmail)
+                }
               >
                 {loading
                   ? "Please wait..."
@@ -438,7 +542,9 @@ export default function Signup() {
                     ? "Verified ✓"
                     : otpSent
                       ? "Verify OTP"
-                      : "Send OTP"}
+                      : waitingForSameEmail
+                        ? `Wait ${secondsLeft}s`
+                        : "Send OTP"}
               </button>
             </div>
           </div>
@@ -463,14 +569,29 @@ export default function Signup() {
                 required
               />
 
-              <button
-                type="button"
-                className="signup-resend"
-                onClick={handleSendOTP}
-                disabled={loading}
-              >
-                Resend OTP
-              </button>
+              {secondsLeft > 0 ? (
+                <div className="signup-timer" role="timer">
+                  <span>
+                    Resend OTP in <b>{formatTime(secondsLeft)}</b>
+                  </span>
+                  <i aria-hidden="true">
+                    <em
+                      style={{
+                        transform: `scaleX(${secondsLeft / RESEND_SECONDS})`,
+                      }}
+                    />
+                  </i>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="signup-resend"
+                  onClick={handleSendOTP}
+                  disabled={loading}
+                >
+                  Resend OTP
+                </button>
+              )}
             </div>
           )}
 
