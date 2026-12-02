@@ -184,9 +184,8 @@
   animation-delay: var(--d), calc(var(--d) + 0.9s);
 }
 .nh-card svg { display: block; width: 100%; height: auto; }
-.nh-c1 { width: min(56%, 270px); left: 0; top: 4%; --d: 0.45s; }
-.nh-c2 { width: min(46%, 220px); right: 0; bottom: 2%; --d: 0.7s; }
-.nh-c3 { width: min(48%, 230px); right: 2%; top: 0; --d: 0.95s; padding: 12px; background: var(--nh-code-bg); border-color: #000; }
+.nh-c1 { width: min(62%, 300px); left: 0; top: 8%; --d: 0.45s; }
+.nh-c3 { width: min(52%, 250px); right: 0; bottom: 6%; --d: 0.75s; padding: 12px; background: var(--nh-code-bg); border-color: #000; }
 .nh-lbl {
   display: flex;
   justify-content: space-between;
@@ -196,7 +195,6 @@
   margin-bottom: 8px;
 }
 .nh-lbl b { padding: 3px 9px; border-radius: 8px; background: var(--nh-ink); color: #ffe3c3; }
-.nh-lbl b.nh-red { background: #ff5d5d; color: #2b0303; }
 .nh-lbl b.nh-c { background: var(--nh-code-key); color: #171717; }
 
 /* C source code card */
@@ -336,9 +334,8 @@
 @media (max-width: 860px) {
   .nh-slide { grid-template-columns: 1fr; }
   .nh-art { order: -1; min-height: 290px; }
-  .nh-c1 { width: min(52%, 230px); }
-  .nh-c2 { width: min(44%, 190px); }
-  .nh-c3 { width: min(50%, 215px); }
+  .nh-c1 { width: min(58%, 250px); }
+  .nh-c3 { width: min(50%, 220px); }
   .nh-orb { --rad: min(36vw, 150px); }
   .nh-orb.nh-b { --rad: min(26vw, 105px); }
   .nh-ring { width: min(78vw, 300px); }

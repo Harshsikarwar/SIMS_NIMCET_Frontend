@@ -33,9 +33,9 @@ export default function NimcetAbout() {
             KNOW ABOUT THE EXAMINATION
           </span>
 
-          <h2>
+          <h1>
             What is <span>NIMCET?</span>
-          </h2>
+          </h1>
 
           <p className="about-intro">
             Your pathway towards a promising career in

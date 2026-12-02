@@ -1,19 +1,76 @@
-
 /* =========================================
    NIMCET SYLLABUS SECTION
+   Background #ffe3c3, foreground #171717, main title #a64000
 ========================================= */
 
 .nimcet-syllabus {
-  background: #f7f6f2;
-  color: #111820;
+  --sy-bg: #ffe3c3;
+  --sy-ink: #171717;
+  --sy-title: #a64000;
+  --sy-muted: #4b4540;
+  --sy-accent: #ff9d4d;
+  --sy-card: rgba(255, 255, 255, 0.5);
+
+  position: relative;
+  background: var(--sy-bg);
+  color: var(--sy-ink);
   padding: 100px 6%;
   overflow: hidden;
+  box-sizing: border-box;
+}
+
+.nimcet-syllabus,
+.nimcet-syllabus * {
+  box-sizing: border-box;
 }
 
 .syllabus-container {
+  position: relative;
+  z-index: 1; /* above the decorative background layer */
   max-width: 1300px;
   margin: 0 auto;
 }
+
+
+/* =========================================
+   DECORATIVE MATHS + C BACKGROUND
+========================================= */
+
+.syllabus-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.syllabus-bg span {
+  position: absolute;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(166, 64, 0, 0.13);
+  animation: syllabusDrift 9s ease-in-out infinite;
+}
+
+.syllabus-bg span.is-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-style: normal;
+  font-weight: 600;
+  color: rgba(23, 23, 23, 0.1);
+}
+
+@keyframes syllabusDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0) rotate(3deg);
+  }
+}
+
 
 /* =========================================
    SECTION HEADING
@@ -27,53 +84,98 @@
 
 .syllabus-eyebrow {
   display: inline-block;
-  color: #087f8c;
-  font-size: 12px;
+  color: var(--sy-title);
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
   margin-bottom: 15px;
 }
 
 .syllabus-heading h2 {
-  font-size: clamp(34px, 5vw, 55px);
-  line-height: 1.15;
+  color: var(--sy-ink);
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.12;
   letter-spacing: -2px;
   margin: 0 0 15px;
   font-weight: 850;
 }
 
 .syllabus-heading h2 span {
-  color: #102b46;
+  color: var(--sy-title);
 }
 
 .syllabus-heading > p {
   max-width: 650px;
-  color: #68737d;
+  color: #252525;
   font-size: 16px;
   line-height: 1.8;
   margin: 0;
+}
+
+.syllabus-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .syllabus-revision {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-top: 20px;
-  padding: 9px 13px;
-  background: #eaf3f3;
-  color: #087f8c;
-  font-size: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--sy-ink);
+  border: 2px solid var(--sy-ink);
+  font-size: 12.5px;
   font-weight: 700;
-  border-radius: 4px;
+  border-radius: 99px;
 }
 
 .revision-dot {
-  width: 7px;
-  height: 7px;
-  background: #087f8c;
+  width: 8px;
+  height: 8px;
+  background: var(--sy-title);
   border-radius: 50%;
   flex-shrink: 0;
+  animation: syllabusPulse 1.6s infinite;
 }
+
+@keyframes syllabusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(166, 64, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(166, 64, 0, 0);
+  }
+}
+
+.syllabus-code-chip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--sy-ink);
+  color: var(--sy-accent);
+  font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.syllabus-code-chip::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background: var(--sy-accent);
+  animation: syllabusBlink 1s steps(1) infinite;
+}
+
+@keyframes syllabusBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
 
 /* =========================================
    EXAM SUMMARY
@@ -82,16 +184,18 @@
 .syllabus-summary {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #102b46;
-  border-radius: 9px;
+  background: var(--sy-ink);
+  border-radius: 16px;
   padding: 25px 10px;
   margin-bottom: 55px;
-  box-shadow: 0 12px 30px rgba(16, 43, 70, 0.1);
+  box-shadow: 6px 6px 0 var(--sy-title);
 }
 
 .summary-item {
+  position: relative;
+  overflow: hidden;
   padding: 8px 25px;
-  border-right: 1px solid rgba(255, 255, 255, 0.17);
+  border-right: 1px solid rgba(255, 227, 195, 0.2);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -101,17 +205,29 @@
   border-right: none;
 }
 
-.summary-item span {
-  color: #b9c8d6;
-  font-size: 12px;
+.summary-symbol {
+  position: absolute;
+  right: 14px;
+  top: -2px;
+  font: italic 700 54px/1 Georgia, "Times New Roman", serif;
+  color: rgba(255, 157, 77, 0.16);
+  pointer-events: none;
+}
+
+.summary-item span:not(.summary-symbol) {
+  position: relative;
+  color: #d8c6b0;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .summary-item strong {
-  color: #fff;
-  font-size: 29px;
+  position: relative;
+  color: #ffe3c3;
+  font-size: 30px;
   font-weight: 800;
 }
+
 
 /* =========================================
    MAIN LAYOUT
@@ -124,15 +240,17 @@
   align-items: start;
 }
 
+
 /* =========================================
    SUBJECT SIDEBAR
 ========================================= */
 
 .syllabus-sidebar {
-  border: 1px solid #e8ebed;
-  border-radius: 8px;
+  border: 2px solid var(--sy-ink);
+  border-radius: 18px;
   padding: 20px;
-  background: #fff;
+  background: var(--sy-card);
+  box-shadow: 5px 5px 0 var(--sy-ink);
   position: sticky;
   top: 100px;
 }
@@ -140,8 +258,8 @@
 .sidebar-heading {
   display: flex;
   justify-content: space-between;
-  color: #84909a;
-  font-size: 11px;
+  color: var(--sy-title);
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
   margin-bottom: 15px;
@@ -154,30 +272,41 @@
   gap: 12px;
   width: 100%;
   text-align: left;
-  padding: 15px 10px;
+  padding: 15px 12px;
   background: transparent;
-  border: none;
-  border-radius: 5px;
+  border: 2px solid transparent;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
-  color: #273744;
-  margin-bottom: 5px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+  color: var(--sy-ink);
+  margin-bottom: 6px;
   font-family: inherit;
 }
 
 .subject-tab:hover {
-  background: #edf2f5;
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--sy-ink);
+  transform: translateX(3px);
 }
 
 .subject-tab.active {
-  background: #102b46;
-  color: #fff;
+  background: var(--sy-ink);
+  border-color: var(--sy-ink);
+  color: #ffe3c3;
+  transform: none;
 }
 
 .subject-number {
-  font-size: 11px;
-  font-weight: 800;
-  opacity: 0.65;
+  color: var(--sy-title);
+  font: 800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.subject-tab.active .subject-number {
+  color: var(--sy-accent);
 }
 
 .subject-tab-info {
@@ -189,47 +318,81 @@
 }
 
 .subject-tab-info strong {
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.4;
 }
 
 .subject-tab-info small {
-  font-size: 11px;
-  opacity: 0.65;
+  font-size: 11.5px;
+  opacity: 0.7;
 }
 
 .subject-chevron {
   font-size: 17px;
-  opacity: 0.7;
+  color: var(--sy-title);
+  transition: transform 0.25s ease;
+}
+
+.subject-tab.active .subject-chevron {
+  color: var(--sy-accent);
+}
+
+.subject-tab:hover .subject-chevron {
+  transform: translate(2px, -2px);
 }
 
 .sidebar-note {
   margin-top: 25px;
-  padding: 15px;
-  border-top: 1px solid #e6e9eb;
+  padding: 15px 5px 0;
+  border-top: 2px dashed rgba(23, 23, 23, 0.35);
 }
 
 .sidebar-note span {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #087f8c;
+  color: var(--sy-title);
 }
 
 .sidebar-note p {
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.7;
-  color: #75818a;
+  color: var(--sy-muted);
   margin-bottom: 0;
 }
+
 
 /* =========================================
    SUBJECT CONTENT
 ========================================= */
 
 .syllabus-main {
+  position: relative;
   min-width: 0;
   animation: syllabusFadeUp 0.4s ease both;
+}
+
+/* large faint maths symbol for the selected subject */
+.subject-symbol {
+  position: absolute;
+  right: 6px;
+  top: -14px;
+  font: italic 700 clamp(120px, 14vw, 190px) / 1 Georgia, "Times New Roman", serif;
+  color: rgba(166, 64, 0, 0.1);
+  pointer-events: none;
+  animation: syllabusSymbolIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.syllabus-main > *:not(.subject-symbol) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes syllabusSymbolIn {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(0.7);
+  }
 }
 
 .subject-overview {
@@ -237,28 +400,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-bottom: 25px;
-  border-bottom: 1px solid #e9edef;
+  padding-bottom: 22px;
 }
 
 .subject-overview-label {
-  color: #087f8c;
-  font-size: 11px;
-  font-weight: 800;
+  color: var(--sy-title);
+  font: 800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: 1.5px;
 }
 
 .subject-overview h3 {
-  color: #102b46;
-  font-size: clamp(23px, 3vw, 32px);
-  line-height: 1.25;
+  color: var(--sy-title);
+  font-size: clamp(25px, 3.4vw, 38px);
+  line-height: 1.15;
   margin: 10px 0;
-  letter-spacing: -0.7px;
+  letter-spacing: -1px;
 }
 
 .subject-overview p {
-  color: #77828b;
-  font-size: 14px;
+  color: #252525;
+  font-size: 15px;
   line-height: 1.7;
   max-width: 600px;
   margin: 0;
@@ -267,7 +428,9 @@
 .question-count {
   min-width: 95px;
   height: 95px;
-  background: #edf2f4;
+  background: #ffffff;
+  border: 2px solid var(--sy-ink);
+  box-shadow: 4px 4px 0 var(--sy-ink);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -277,53 +440,136 @@
 }
 
 .question-count strong {
-  color: #102b46;
+  color: var(--sy-title);
   font-size: 30px;
   line-height: 1;
 }
 
 .question-count span {
-  color: #087f8c;
+  color: var(--sy-ink);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
   margin-top: 6px;
 }
 
+
+/* Maths formula + C statement */
+
+.subject-snippets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed rgba(23, 23, 23, 0.35);
+}
+
+.snippet-formula,
+.snippet-code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+}
+
+.snippet-formula {
+  background: var(--sy-bg);
+  border: 2px dashed var(--sy-ink);
+}
+
+.snippet-code {
+  background: var(--sy-ink);
+  color: #ffe3c3;
+}
+
+.snippet-formula span,
+.snippet-code span {
+  font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.snippet-formula span {
+  color: var(--sy-title);
+}
+
+.snippet-code span {
+  color: #8d8478;
+}
+
+.snippet-formula strong {
+  color: var(--sy-title);
+  font: italic 700 clamp(19px, 2vw, 24px) / 1.25 Georgia, "Times New Roman", serif;
+}
+
+.snippet-code code {
+  color: var(--sy-accent);
+  font: 600 clamp(12.5px, 1.2vw, 14px) / 1.6 ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snippet-code code::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background: var(--sy-accent);
+  animation: syllabusBlink 1s steps(1) infinite;
+}
+
+
 /* =========================================
    QUESTION DISTRIBUTION
 ========================================= */
 
 .subject-weight {
-  padding: 25px 0 30px;
+  padding: 24px 0 28px;
 }
 
 .weight-label {
   display: flex;
   justify-content: space-between;
-  color: #6c7881;
-  font-size: 12px;
+  color: var(--sy-muted);
+  font-size: 13px;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
 .weight-label strong {
-  color: #102b46;
+  color: var(--sy-title);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .weight-track {
-  height: 7px;
+  height: 10px;
   width: 100%;
-  background: #e5e9eb;
+  background: rgba(23, 23, 23, 0.14);
+  border: 1.5px solid var(--sy-ink);
   border-radius: 20px;
   overflow: hidden;
 }
 
 .weight-fill {
   height: 100%;
-  background: #087f8c;
+  background: var(--sy-title);
   border-radius: 20px;
-  transition: width 0.5s ease;
+  transform-origin: left center;
+  animation: syllabusGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
+
+@keyframes syllabusGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 
 /* =========================================
    TOPIC HEADING
@@ -338,14 +584,14 @@
 }
 
 .unit-heading h4 {
-  color: #102b46;
-  font-size: 19px;
+  color: var(--sy-ink);
+  font-size: 21px;
   margin: 0 0 5px;
 }
 
 .unit-heading p {
-  color: #8a949b;
-  font-size: 12px;
+  color: var(--sy-muted);
+  font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   margin: 0;
 }
 
@@ -357,18 +603,20 @@
 .unit-actions button {
   border: none;
   background: transparent;
-  color: #087f8c;
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--sy-title);
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
   padding: 5px 0;
   font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .unit-actions button:hover {
-  color: #102b46;
-  text-decoration: underline;
+  color: var(--sy-ink);
 }
+
 
 /* =========================================
    SYLLABUS ACCORDION
@@ -377,25 +625,27 @@
 .syllabus-units {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
 }
 
 .syllabus-unit {
-  border: 1px solid #e7eaec;
-  border-radius: 6px;
-  background: #fff;
+  border: 2px solid var(--sy-ink);
+  border-radius: 14px;
+  background: var(--sy-card);
   overflow: hidden;
-  transition: border-color 0.25s ease,
-              box-shadow 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.syllabus-unit:hover,
-.syllabus-unit.unit-expanded {
-  border-color: #b8d6d8;
+.syllabus-unit:hover {
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .syllabus-unit.unit-expanded {
-  box-shadow: 0 5px 18px rgba(16, 43, 70, 0.04);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 5px 5px 0 var(--sy-ink);
 }
 
 .unit-toggle {
@@ -410,21 +660,30 @@
   cursor: pointer;
   text-align: left;
   font-family: inherit;
+  color: var(--sy-ink);
 }
 
 .unit-title {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #233b50;
-  font-size: 14px;
-  font-weight: 750;
+  color: var(--sy-ink);
+  font-size: 15px;
+  font-weight: 800;
 }
 
+/* shown like a C array index: [01] */
 .unit-index {
-  color: #087f8c;
-  font-size: 11px;
-  font-weight: 800;
+  color: var(--sy-title);
+  font: 800 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.unit-index::before {
+  content: "[";
+}
+
+.unit-index::after {
+  content: "]";
 }
 
 .unit-right {
@@ -434,36 +693,45 @@
 }
 
 .topic-count {
-  color: #89939a;
-  font-size: 11px;
+  color: var(--sy-muted);
+  font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: nowrap;
 }
 
 .unit-plus {
-  height: 26px;
-  width: 26px;
+  height: 28px;
+  width: 28px;
   display: grid;
   place-items: center;
-  background: #f0f4f5;
-  color: #102b46;
+  background: #ffffff;
+  color: var(--sy-ink);
+  border: 2px solid var(--sy-ink);
   border-radius: 50%;
   font-size: 18px;
+  line-height: 1;
   flex-shrink: 0;
-  transition: background 0.25s ease,
-              color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s ease;
+}
+
+.unit-toggle:hover .unit-plus {
+  transform: rotate(90deg);
 }
 
 .unit-expanded .unit-plus {
-  background: #102b46;
-  color: #fff;
+  background: var(--sy-title);
+  color: #fff4e6;
 }
 
 .unit-toggle:focus-visible,
 .subject-tab:focus-visible,
 .unit-actions button:focus-visible {
-  outline: 3px solid #087f8c;
+  outline: 3px solid var(--sy-title);
   outline-offset: 3px;
 }
+
 
 /* =========================================
    TOPIC CONTENT
@@ -471,7 +739,7 @@
 
 .unit-content {
   padding: 5px 20px 22px 47px;
-  border-top: 1px solid #edf0f1;
+  border-top: 2px dashed rgba(23, 23, 23, 0.35);
   animation: syllabusExpand 0.25s ease both;
 }
 
@@ -486,17 +754,35 @@
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  color: #66737d;
-  font-size: 13px;
+  color: #252525;
+  font-size: 13.5px;
+  font-weight: 500;
   line-height: 1.6;
+  animation: syllabusTopicIn 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 30ms);
 }
 
 .topic-check {
-  color: #087f8c;
-  font-size: 13px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  background: var(--sy-title);
+  color: #fff4e6;
+  border-radius: 50%;
+  font-size: 10px;
   font-weight: 800;
   flex-shrink: 0;
 }
+
+@keyframes syllabusTopicIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
 
 /* =========================================
    IMPORTANT NOTE
@@ -507,30 +793,33 @@
   gap: 12px;
   align-items: flex-start;
   padding: 17px;
-  background: #edf2f4;
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--sy-ink);
+  border-left: 6px solid var(--sy-title);
+  border-radius: 12px;
   margin-top: 22px;
 }
 
 .syllabus-footer-note > span {
-  height: 20px;
-  width: 20px;
+  height: 22px;
+  width: 22px;
   display: grid;
   place-items: center;
-  background: #102b46;
-  color: #fff;
+  background: var(--sy-ink);
+  color: var(--sy-accent);
   border-radius: 50%;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .syllabus-footer-note p {
-  color: #687781;
-  font-size: 12px;
+  color: #252525;
+  font-size: 13px;
   line-height: 1.7;
   margin: 0;
 }
+
 
 /* =========================================
    BOTTOM CTA
@@ -539,9 +828,10 @@
 .syllabus-bottom {
   margin-top: 65px;
   padding: 35px 40px;
-  background: #fff;
-  border: 1px solid #e9eae6;
-  border-radius: 8px;
+  background: var(--sy-card);
+  border: 2px solid var(--sy-ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--sy-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -549,35 +839,41 @@
 }
 
 .syllabus-bottom span {
-  color: #087f8c;
-  font-size: 10px;
+  color: var(--sy-title);
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
 .syllabus-bottom h3 {
-  color: #102b46;
+  color: var(--sy-title);
   font-size: clamp(19px, 2.5vw, 26px);
   margin: 10px 0 0;
 }
 
 .syllabus-bottom a {
-  background: #102b46;
-  color: #fff;
+  background: var(--sy-title);
+  color: #fff4e6;
   text-decoration: none;
-  padding: 14px 20px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 700;
+  padding: 14px 22px;
+  border: 2px solid var(--sy-ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--sy-ink);
+  font-size: 14px;
+  font-weight: 800;
   white-space: nowrap;
-  transition: background 0.25s ease,
-              transform 0.25s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .syllabus-bottom a:hover {
-  background: #087f8c;
-  transform: translateY(-3px);
+  background: #8f3600;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sy-ink);
 }
+
 
 /* =========================================
    ANIMATIONS
@@ -607,6 +903,7 @@
   }
 }
 
+
 /* =========================================
    TABLET RESPONSIVE
 ========================================= */
@@ -631,6 +928,7 @@
   }
 }
 
+
 /* =========================================
    MOBILE RESPONSIVE
 ========================================= */
@@ -640,11 +938,16 @@
     padding: 70px 5%;
   }
 
+  .syllabus-bg span:nth-child(n + 10) {
+    display: none;
+  }
+
   .syllabus-summary {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px 0;
     padding: 22px 10px;
     margin-bottom: 35px;
+    box-shadow: 4px 4px 0 var(--sy-title);
   }
 
   .summary-item:nth-child(2) {
@@ -682,6 +985,7 @@
   }
 }
 
+
 /* =========================================
    SMALL MOBILE
 ========================================= */
@@ -707,8 +1011,14 @@
     font-size: 25px;
   }
 
+  .summary-symbol {
+    font-size: 42px;
+    right: 8px;
+  }
+
   .syllabus-sidebar {
     grid-template-columns: 1fr;
+    box-shadow: 3px 3px 0 var(--sy-ink);
   }
 
   .subject-overview {
@@ -718,6 +1028,7 @@
   .question-count {
     min-width: 70px;
     height: 70px;
+    box-shadow: 3px 3px 0 var(--sy-ink);
   }
 
   .question-count strong {
@@ -726,6 +1037,10 @@
 
   .question-count span {
     font-size: 8px;
+  }
+
+  .subject-snippets {
+    grid-template-columns: 1fr;
   }
 
   .unit-heading {
@@ -738,7 +1053,7 @@
   }
 
   .unit-title {
-    font-size: 12px;
+    font-size: 13px;
     gap: 9px;
   }
 
@@ -747,7 +1062,7 @@
   }
 
   .topic-count {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .unit-content {
@@ -760,11 +1075,12 @@
   }
 
   .syllabus-topic {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .syllabus-bottom {
     padding: 23px;
+    box-shadow: 4px 4px 0 var(--sy-ink);
   }
 
   .syllabus-bottom a {
@@ -772,6 +1088,7 @@
     text-align: center;
   }
 }
+
 
 /* =========================================
    REDUCED MOTION
@@ -784,5 +1101,11 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .subject-tab:hover,
+  .unit-toggle:hover .unit-plus,
+  .subject-tab:hover .subject-chevron {
+    transform: none;
   }
 }

@@ -6,7 +6,6 @@ import "./HeroBanner.css";
 
 export interface NimcetHeroBannerLinks {
   cbt?: string;
-  pdf?: string;
   waitlist?: string;
 }
 
@@ -177,7 +176,7 @@ export default function HeroBanner({
   autoplayMs = 5000,
   fullBleed = true,
 }: NimcetHeroBannerProps) {
-  const { cbt = "#cbt", pdf = "#pdf", waitlist = "#waitlist" } = links;
+  const { cbt = "#cbt", waitlist = "#waitlist" } = links;
 
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -261,21 +260,18 @@ export default function HeroBanner({
               </span>
             </h1>
             <p className="nh-sub nh-r" style={vars({ "--d": ".7s" })}>
-              Take full-length CBT mock tests on an exam-style interface, or study offline with
-              print-ready PDF test papers. Pick the one that fits you, or get both.
+              Take full-length CBT mock tests on a real exam-style interface with timed sections
+              and instant performance analysis.
             </p>
             <div className="nh-btns nh-r" style={vars({ "--d": ".9s" })}>
               <a className="nh-btn nh-btn-p" href={cbt}>
                 💻 Buy CBT Test Series
               </a>
-              <a className="nh-btn nh-btn-s" href={pdf}>
-                📄 Buy PDF Test Series
-              </a>
             </div>
             <div className="nh-chips nh-r" style={vars({ "--d": "1.05s" })}>
               <span>Exam-style interface</span>
               <span>Detailed solutions</span>
-              <span>Print-ready PDFs</span>
+              <span>Instant rank &amp; analysis</span>
             </div>
           </div>
 
@@ -329,32 +325,6 @@ export default function HeroBanner({
                 <div style={vars({ "--n": 7 })}>{"}"}</div>
               </div>
             </div>
-
-            {/* PDF paper */}
-            <div className="nh-card nh-c2">
-              <div className="nh-lbl">
-                PDF Papers <b className="nh-red">PDF</b>
-              </div>
-              <svg viewBox="0 0 200 190">
-                <rect width="200" height="190" rx="10" fill="#fffaf4" />
-                <rect x="14" y="14" width="90" height="10" rx="4" fill="#a64000" />
-                <g fill="#e6d2bd">
-                  <rect x="14" y="36" width="170" height="6" rx="3" />
-                  <rect x="14" y="50" width="150" height="6" rx="3" />
-                  <rect x="14" y="64" width="165" height="6" rx="3" />
-                </g>
-                <rect x="14" y="84" width="172" height="40" rx="8" fill="#ffe3c3" />
-                <text x="26" y="110" fontSize="15" fill="#171717" fontFamily="Georgia,serif">
-                  Σ n = n(n+1)/2
-                </text>
-                <g fill="#e6d2bd">
-                  <rect x="14" y="138" width="160" height="6" rx="3" />
-                  <rect x="14" y="152" width="120" height="6" rx="3" />
-                </g>
-                <circle cx="168" cy="166" r="14" fill="#ff5d5d" />
-                <path d="M162 166l6 6 8-12" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
-              </svg>
-            </div>
           </div>
         </article>
 
@@ -369,7 +339,7 @@ export default function HeroBanner({
             <span className="nh-tag nh-r" style={vars({ "--d": ".1s" })}>
               <i /> Coming Soon
             </span>
-            <h1 className="nh-title">
+            <h2 className="nh-title">
               <span className="nh-ln" style={vars({ "--i": 0 })}>
                 <span>
                   New <em>NIMCET 2027</em>
@@ -378,7 +348,7 @@ export default function HeroBanner({
               <span className="nh-ln" style={vars({ "--i": 1 })}>
                 <span>batch is on the way.</span>
               </span>
-            </h1>
+            </h2>
             <p className="nh-sub nh-r" style={vars({ "--d": ".6s" })}>
               Structured classes, regular practice and doubt support for the next attempt. Join the
               waitlist to hear first when admissions open.
