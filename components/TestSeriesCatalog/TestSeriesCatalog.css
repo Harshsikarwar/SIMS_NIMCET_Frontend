@@ -543,9 +543,11 @@
     padding: 45px 20px 50px;
   }
 
-  /* one card per row: no stagger needed */
-  .nimcet-catalog.catalog-js-ready .catalog-reveal-cell.is-visible .catalog-reveal-item {
-    transition-delay: 0s;
+  /* Keep horizontal slider cards immediately visible on mobile */
+  .nimcet-catalog.catalog-js-ready .catalog-cell .catalog-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   /* fewer background symbols on small screens */
@@ -574,7 +576,6 @@
   }
 
   .catalog-grid {
-    grid-template-columns: 1fr;
     gap: 14px;
   }
 

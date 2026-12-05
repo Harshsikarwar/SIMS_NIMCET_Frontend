@@ -625,8 +625,18 @@
   }
 
   .nimcet-benefits-grid {
-    grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .nimcet-benefit-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nimcet-benefit-meta::after {
+    transform: scaleX(1);
+    transition: none;
   }
 
   .nimcet-benefit-card {

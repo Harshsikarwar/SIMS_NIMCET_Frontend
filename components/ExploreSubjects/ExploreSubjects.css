@@ -845,8 +845,17 @@
   }
 
   .es-bundle {
-    grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .es-slot {
+    display: flex;
+  }
+
+  .es-js-ready .es-slot {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .es-mini {
@@ -857,7 +866,7 @@
   }
 
   .es-mini:hover {
-    transform: translateX(-4px);
+    transform: translateY(-3px);
   }
 
   .es-cta-wrap {

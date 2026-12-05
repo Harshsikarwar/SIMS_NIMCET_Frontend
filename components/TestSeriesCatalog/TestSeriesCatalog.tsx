@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import MobileSliderControls from "@/components/MobileSlider/MobileSlider";
 import "./TestSeriesCatalog.css";
 
 type IconName = "cbt" | "pdf" | "combo" | "pyq";
@@ -154,6 +155,7 @@ export default function TestSeriesCatalog({
   items = defaultItems,
 }: NimcetTestSeriesCatalogProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const catalogTrackRef = useRef<HTMLDivElement | null>(null);
 
   /* Scroll reveal (repeats every time you scroll in/out) */
   useEffect(() => {
@@ -224,7 +226,10 @@ export default function TestSeriesCatalog({
         </div>
 
         {/* Catalog grid */}
-        <div className="catalog-grid">
+        <div
+          ref={catalogTrackRef}
+          className="catalog-grid mobile-slider-track"
+        >
           {items.map((item, index) => (
             <div
               className="catalog-reveal-cell catalog-cell"
@@ -295,6 +300,12 @@ export default function TestSeriesCatalog({
             </div>
           ))}
         </div>
+
+        <MobileSliderControls
+          trackRef={catalogTrackRef}
+          count={items.length}
+          label="test series"
+        />
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import MobileSliderControls from "@/components/MobileSlider/MobileSlider";
 import "./NimcetOverview.css";
 
 const benefits = [
@@ -75,6 +76,7 @@ export default function NimcetOverview() {
   const overviewImage = "/images/nimcet_component_image.png";
 
   const benefitsRef = useRef<HTMLDivElement | null>(null);
+  const benefitsTrackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = benefitsRef.current;
@@ -145,7 +147,7 @@ export default function NimcetOverview() {
               participating NITs through a common admission process.
             </p>
 
-            {/* C program + formula strip */}
+            {/* C program + formula strip 
             <div className="nimcet-code" aria-hidden="true">
               <div className="nimcet-code-bar">
                 <i />
@@ -162,14 +164,14 @@ export default function NimcetOverview() {
                 </div>
                 <div style={{ "--n": 2 } as CSSProperties}>
                   {"  "}
-                  <b>return</b> 0; <u>{"/* ∑ k = n(n+1)/2 */"}</u>
+                  <b>return</b> 0; <u>{" ∑ k = n(n+1)/2 "}</u>
                 </div>
                 <div style={{ "--n": 3 } as CSSProperties}>
                   {"}"}
                   <span className="nimcet-caret" />
                 </div>
               </div>
-            </div>
+            </div>*/}
           </div>
 
           {/* Right Image */}
@@ -206,7 +208,10 @@ export default function NimcetOverview() {
             </h2>
           </div>
 
-          <div className="nimcet-benefits-grid">
+          <div
+            ref={benefitsTrackRef}
+            className="nimcet-benefits-grid mobile-slider-track"
+          >
             {benefits.map((benefit, index) => (
               <div
                 className="nimcet-benefit-cell"
@@ -243,6 +248,12 @@ export default function NimcetOverview() {
               </div>
             ))}
           </div>
+
+          <MobileSliderControls
+            trackRef={benefitsTrackRef}
+            count={benefits.length}
+            label="NIMCET benefits"
+          />
         </div>
 
         {/* Footer Links */}

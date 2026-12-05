@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import MobileSliderControls from "@/components/MobileSlider/MobileSlider";
 import "./ExploreSubjects.css";
 
 type IconName = "math" | "logic" | "computer" | "english";
@@ -220,6 +221,7 @@ export default function ExploreSubjects({
   syllabusHref = "/nimcet-guide",
 }: ExploreSubjectsProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const bundleTrackRef = useRef<HTMLUListElement | null>(null);
 
   const [activeId, setActiveId] = useState(subjects[0].id);
   const [justLeft, setJustLeft] = useState<string | null>(null);
@@ -370,7 +372,7 @@ export default function ExploreSubjects({
               Choose another subject
             </p>
 
-            <ul className="es-bundle">
+            <ul ref={bundleTrackRef} className="es-bundle mobile-slider-track">
               {others.map((subject, index) => (
                 <li
                   key={subject.id}
@@ -403,6 +405,13 @@ export default function ExploreSubjects({
                 </li>
               ))}
             </ul>
+
+            <MobileSliderControls
+              trackRef={bundleTrackRef}
+              count={others.length}
+              label="subjects"
+              resetKey={active.id}
+            />
           </div>
         </div>
 

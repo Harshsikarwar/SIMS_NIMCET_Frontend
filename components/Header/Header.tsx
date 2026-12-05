@@ -13,9 +13,9 @@ import "./Header.css";
 
 const navLinks = [
   { name: "Home", href: "/" },
+  { name: "Dashboard", href: "/dashboard" },
   { name: "NIMCET Guide", href: "/nimcet-guide" },
   { name: "Test Series", href: "/test-series" },
-  { name: "About", href: "/about" },
   { name: "Enquiry", href: "/enquiry" },
 ];
 

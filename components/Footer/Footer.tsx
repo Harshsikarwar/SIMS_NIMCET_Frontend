@@ -14,9 +14,9 @@ import "./Footer.css";
 
 const quickLinks = [
   { label: "Home", href: "/" },
+  { label: "Dashboard", href: "/dashboard" },
   { label: "NIMCET Guide", href: "/nimcet-guide" },
   { label: "Test Series", href: "/test-series" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

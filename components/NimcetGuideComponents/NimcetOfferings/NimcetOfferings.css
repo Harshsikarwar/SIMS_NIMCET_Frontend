@@ -776,12 +776,14 @@
 
 @media (max-width: 640px) {
   .nimcet-offerings {
-    padding: 45px 20px 50px;
+    padding: 40px 20px 32px;
   }
 
-  /* One card per row on mobile: no stagger needed */
-  .nimcet-offerings.offerings-js-ready .reveal-cell.is-visible .reveal-item {
-    transition-delay: 0s;
+  /* Keep reveal blocks visible on mobile so scroll-reveal never leaves blank gaps */
+  .nimcet-offerings.offerings-js-ready .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   /* fewer background symbols on small screens */
@@ -851,7 +853,6 @@
   /* Offering Cards */
 
   .offerings-grid {
-    grid-template-columns: 1fr;
     gap: 13px;
   }
 
@@ -921,7 +922,6 @@
   }
 
   .tests-grid {
-    grid-template-columns: 1fr;
     gap: 12px;
   }
 
@@ -949,7 +949,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    margin-top: 42px;
+    margin-top: 32px;
     padding: 24px 22px;
   }
 

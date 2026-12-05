@@ -5,6 +5,7 @@ import NimcetOfferings from "@/components/NimcetGuideComponents/NimcetOfferings/
 import TestSeriesCatalog from "@/components/TestSeriesCatalog/TestSeriesCatalog";
 import ExploreSubjects from "@/components/ExploreSubjects/ExploreSubjects";
 import { SITE_NAME, SITE_URL } from "@/utils/site";
+import AboutSIMS from "@/components/AboutSIMS/AboutSIMS";
 
 export const metadata: Metadata = {
   title: {
@@ -44,6 +45,7 @@ export default function Home() {
       <HeroBanner />
       <NimcetOverview />
       <NimcetOfferings />
+      <AboutSIMS/>
       <TestSeriesCatalog />
       <ExploreSubjects />
     </>

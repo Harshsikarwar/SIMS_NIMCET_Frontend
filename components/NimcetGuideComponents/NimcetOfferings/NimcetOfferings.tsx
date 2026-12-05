@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import MobileSliderControls from "@/components/MobileSlider/MobileSlider";
 import "./NimcetOfferings.css";
 
 type IconName =
@@ -206,6 +207,8 @@ export default function NimcetOfferings({
   enquiryHref = "/enquiry",
 }: NimcetOfferingsProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const offeringsTrackRef = useRef<HTMLDivElement | null>(null);
+  const testsTrackRef = useRef<HTMLDivElement | null>(null);
 
   /* Scroll Reveal Animation (repeats every time you scroll in/out) */
   useEffect(() => {
@@ -233,8 +236,8 @@ export default function NimcetOfferings({
         });
       },
       {
-        threshold: 0.15,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.05,
+        rootMargin: "20px 0px -10px 0px",
       }
     );
 
@@ -320,7 +323,10 @@ export default function NimcetOfferings({
         </div>
 
         {/* Offerings */}
-        <div className="offerings-grid">
+        <div
+          ref={offeringsTrackRef}
+          className="offerings-grid mobile-slider-track"
+        >
           {offerings.map((item, index) => (
             <div
               className="reveal-cell offering-cell"
@@ -359,6 +365,12 @@ export default function NimcetOfferings({
           ))}
         </div>
 
+        <MobileSliderControls
+          trackRef={offeringsTrackRef}
+          count={offerings.length}
+          label="NIMCET offerings"
+        />
+
         {/* Formula + C ticker */}
         <div className="formula-ticker" aria-hidden="true">
           <div className="formula-track">
@@ -382,7 +394,7 @@ export default function NimcetOfferings({
             </div>
           </div>
 
-          <div className="tests-grid">
+          <div ref={testsTrackRef} className="tests-grid mobile-slider-track">
             {tests.map((test, index) => (
               <div
                 className="reveal-cell test-cell"
@@ -414,6 +426,12 @@ export default function NimcetOfferings({
               </div>
             ))}
           </div>
+
+          <MobileSliderControls
+            trackRef={testsTrackRef}
+            count={tests.length}
+            label="test formats"
+          />
         </div>
 
         {/* Enquiry */}
