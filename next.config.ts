@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   allowedDevOrigins: [
+    "192.168.29.249",
     "127.0.0.1",
     "localhost",
   ],
