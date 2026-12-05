@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     "192.168.29.249",
     "127.0.0.1",
     "localhost",
+    '10.213.177.4',
   ],
 
   turbopack: {

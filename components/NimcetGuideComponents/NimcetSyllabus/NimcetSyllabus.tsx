@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import "./NimcetSyllabus.css";
 
 interface SyllabusUnit {
@@ -16,6 +16,12 @@ interface SyllabusSubject {
   questions: number;
   percentage: string;
   description: string;
+  /** Large faint maths symbol behind the subject */
+  symbol: string;
+  /** Maths formula shown in the snippet panel */
+  formula: string;
+  /** One C statement shown in the snippet panel */
+  code: string;
   units: SyllabusUnit[];
 }
 
@@ -28,6 +34,9 @@ const syllabus: SyllabusSubject[] = [
     percentage: "41.67%",
     description:
       "This section evaluates mathematical concepts, numerical skills, analytical thinking and problem-solving abilities.",
+    symbol: "∑",
+    formula: "∫ x² dx = x³/3 + C",
+    code: "double d = sqrt(x*x + y*y);",
     units: [
       {
         title: "Set Theory and Logic",
@@ -135,6 +144,9 @@ const syllabus: SyllabusSubject[] = [
     percentage: "33.33%",
     description:
       "This section tests logical thinking, analytical ability, reasoning skills, interpretation and problem-solving abilities.",
+    symbol: "∴",
+    formula: "2, 6, 12, 20 → n(n + 1)",
+    code: 'printf("%d", n * (n + 1));',
     units: [
       {
         title: "Verbal and Non-Verbal Reasoning",
@@ -182,6 +194,9 @@ const syllabus: SyllabusSubject[] = [
     percentage: "16.67%",
     description:
       "This section covers computer fundamentals, hardware, software, data representation and internet knowledge.",
+    symbol: "⊕",
+    formula: "1011₂ = 11₁₀",
+    code: "int max = (1 << 8) - 1;",
     units: [
       {
         title: "Computer Basics",
@@ -248,6 +263,9 @@ const syllabus: SyllabusSubject[] = [
     percentage: "8.33%",
     description:
       "This section assesses English comprehension, vocabulary, grammar and communication skills.",
+    symbol: "∈",
+    formula: "word ∈ Vocabulary",
+    code: 'printf("%s", word);',
     units: [
       {
         title: "English Language and Comprehension",
@@ -264,6 +282,31 @@ const syllabus: SyllabusSubject[] = [
       },
     ],
   },
+];
+
+/* Decorative background symbols. Fixed values (no Math.random) so the server
+   and the browser render identical markup and Next.js has no hydration mismatch. */
+const floaters: Array<{ s: string; x: number; y: number; size: number; delay: number; code?: boolean }> = [
+  { s: "π", x: 3, y: 5, size: 38, delay: 0 },
+  { s: "#include", x: 26, y: 3, size: 15, delay: 1.3, code: true },
+  { s: "∑", x: 52, y: 6, size: 34, delay: 2.1 },
+  { s: "{ }", x: 76, y: 4, size: 24, delay: 0.6, code: true },
+  { s: "∫", x: 94, y: 12, size: 40, delay: 1.7 },
+  { s: "printf()", x: 3, y: 40, size: 15, delay: 2.5, code: true },
+  { s: "θ", x: 96, y: 38, size: 34, delay: 0.8 },
+  { s: "i++", x: 2, y: 66, size: 17, delay: 1.5, code: true },
+  { s: "√x", x: 94, y: 66, size: 30, delay: 2.3 },
+  { s: "Δ", x: 5, y: 90, size: 32, delay: 0.4 },
+  { s: "&&", x: 40, y: 95, size: 18, delay: 1.9, code: true },
+  { s: "x²", x: 66, y: 94, size: 30, delay: 1.1 },
+  { s: "return 0;", x: 86, y: 96, size: 14, delay: 2.7, code: true },
+];
+
+const summaryItems = [
+  { label: "Total Subjects", value: "04", symbol: "∑" },
+  { label: "Total Questions", value: "120", symbol: "{ }" },
+  { label: "Mathematics", value: "50", symbol: "∫" },
+  { label: "Reasoning", value: "40", symbol: "∴" },
 ];
 
 export default function NimcetSyllabus() {
@@ -305,6 +348,26 @@ export default function NimcetSyllabus() {
 
   return (
     <section className="nimcet-syllabus" id="syllabus">
+      {/* Decorative maths + C layer (behind the content) */}
+      <div className="syllabus-bg" aria-hidden="true">
+        {floaters.map((f) => (
+          <span
+            key={f.s}
+            className={f.code ? "is-code" : undefined}
+            style={
+              {
+                left: `${f.x}%`,
+                top: `${f.y}%`,
+                fontSize: `${f.size}px`,
+                animationDelay: `${f.delay}s`,
+              } as CSSProperties
+            }
+          >
+            {f.s}
+          </span>
+        ))}
+      </div>
+
       <div className="syllabus-container">
 
         <div className="syllabus-heading">
@@ -322,20 +385,24 @@ export default function NimcetSyllabus() {
             your preparation with a clear learning roadmap.
           </p>
 
-          <div className="syllabus-revision">
-            <span className="revision-dot" />
-            Revised syllabus effective from 2026
+          <div className="syllabus-badges">
+            <div className="syllabus-revision">
+              <span className="revision-dot" />
+              Revised syllabus effective from 2026
+            </div>
+
+            <code className="syllabus-code-chip" aria-hidden="true">
+              syllabus.load(&quot;NIMCET&quot;);
+            </code>
           </div>
         </div>
 
         <div className="syllabus-summary">
-          {[
-            { label: "Total Subjects", value: "04" },
-            { label: "Total Questions", value: "120" },
-            { label: "Mathematics", value: "50" },
-            { label: "Reasoning", value: "40" },
-          ].map((item) => (
+          {summaryItems.map((item) => (
             <div className="summary-item" key={item.label}>
+              <span className="summary-symbol" aria-hidden="true">
+                {item.symbol}
+              </span>
               <span>{item.label}</span>
               <strong>{item.value}</strong>
             </div>
@@ -358,6 +425,7 @@ export default function NimcetSyllabus() {
                   activeSubject === subject.id ? "active" : ""
                 }`}
                 onClick={() => setActiveSubject(subject.id)}
+                aria-pressed={activeSubject === subject.id}
               >
                 <span className="subject-number">
                   {subject.number}
@@ -383,6 +451,10 @@ export default function NimcetSyllabus() {
 
           <div className="syllabus-main" key={selectedSubject.id}>
 
+            <span className="subject-symbol" aria-hidden="true">
+              {selectedSubject.symbol}
+            </span>
+
             <div className="subject-overview">
               <div>
                 <span className="subject-overview-label">
@@ -396,6 +468,19 @@ export default function NimcetSyllabus() {
               <div className="question-count">
                 <strong>{selectedSubject.questions}</strong>
                 <span>QUESTIONS</span>
+              </div>
+            </div>
+
+            {/* Maths formula + C statement for this subject */}
+            <div className="subject-snippets" aria-hidden="true">
+              <div className="snippet-formula">
+                <span>Maths</span>
+                <strong>{selectedSubject.formula}</strong>
+              </div>
+
+              <div className="snippet-code">
+                <span>main.c</span>
+                <code>{selectedSubject.code}</code>
               </div>
             </div>
 
@@ -476,6 +561,9 @@ export default function NimcetSyllabus() {
                             <div
                               className="syllabus-topic"
                               key={`${unitKey}-${topicIndex}`}
+                              style={
+                                { "--i": topicIndex } as CSSProperties
+                              }
                             >
                               <span className="topic-check">✓</span>
                               <span>{topic}</span>
