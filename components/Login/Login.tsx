@@ -9,8 +9,7 @@ import GuestOnly from "@/components/GuestOnly/GuestOnly";
 
 import "./Login.css";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = "";
 
 /* Google OAuth "Web application" client ID (public, safe in the browser).
    Add NEXT_PUBLIC_GOOGLE_CLIENT_ID to .env.local */
