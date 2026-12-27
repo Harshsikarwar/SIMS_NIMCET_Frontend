@@ -46,7 +46,6 @@ export default function Home() {
       <NimcetOverview />
       <NimcetOfferings />
       <AboutSIMS/>
-      <TestSeriesCatalog />
       <ExploreSubjects />
     </>
   );

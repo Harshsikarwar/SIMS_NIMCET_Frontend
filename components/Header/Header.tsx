@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 
 import Logo from "../../assets/images/SIMSRaipur.png";
 import { checkAuth } from "@/utils/auth";
+import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 
 import "./Header.css";
 
@@ -108,7 +109,7 @@ export default function Header() {
         },
       });
 
-      if (!response.ok) {
+      if (!response.ok && response.status !== 401) {
         throw new Error("Unable to logout. Please try again.");
       }
 
@@ -212,6 +213,9 @@ export default function Header() {
               {link.name}
             </Link>
           ))}
+
+          {/* Theme Switcher */}
+          <ThemeToggle />
 
           {/* Authentication Button */}
           {!authLoading && (

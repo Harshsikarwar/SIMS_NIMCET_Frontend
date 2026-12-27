@@ -105,6 +105,7 @@ export default function Signup() {
   const router = useRouter();
 
   const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [otp, setOtp] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -281,6 +282,11 @@ export default function Signup() {
       return;
     }
 
+    if (!/^\d{10}$/.test(phoneNumber.trim())) {
+      setError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+
     if (password.length < 8) {
       setError("Password must contain at least 8 characters.");
       return;
@@ -296,6 +302,7 @@ export default function Signup() {
     try {
       const data = await request("/api/auth/register/", {
         email: email.trim().toLowerCase(),
+        phone_number: phoneNumber.trim(),
         password: password,
         confirm_password: confirmPassword,
       });
@@ -599,6 +606,25 @@ export default function Signup() {
               ✓ Your email address has been verified.
             </p>
           )}
+
+          {/* Phone Number */}
+          <div className="signup-field">
+            <label htmlFor="signup-phone">Phone number</label>
+            <input
+              id="signup-phone"
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              placeholder="10-digit mobile number"
+              value={phoneNumber}
+              onChange={(e) =>
+                setPhoneNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
+              }
+              autoComplete="tel"
+              disabled={loading}
+              required
+            />
+          </div>
 
           {/* Password */}
           <div className="signup-field">

@@ -24,13 +24,18 @@ const quickLinks = [
 
 const socialLinks = [
   {
-    label: "Instagram",
-    href: "https://www.instagram.com/your-handle",
+    label: "Instagram (@sims.raipur)",
+    href: "https://www.instagram.com/sims.raipur/",
+    icon: "instagram" as const,
+  },
+  {
+    label: "Instagram (@simsraipurtech)",
+    href: "https://www.instagram.com/simsraipurtech/",
     icon: "instagram" as const,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/91XXXXXXXXXX",
+    href: "https://wa.me/918962240300",
     icon: "whatsapp" as const,
   },
 ];
