@@ -8,8 +8,7 @@ import GuestOnly from "@/components/GuestOnly/GuestOnly";
 
 import "./ForgotPassword.css";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+const API_URL = "";
 
 /* Backend endpoints for this flow (change them if yours are named differently) */
 const SEND_OTP_PATH = "/api/auth/password-reset/";
