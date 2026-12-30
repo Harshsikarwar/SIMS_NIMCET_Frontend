@@ -23,8 +23,8 @@ const MAP_QUERY =
 const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 const MAP_OPEN_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 
-const PHONE_DISPLAY = "+91 93401 38914";
-const PHONE_LINK = "tel:+919340138914";
+const PHONE_DISPLAY = "+91 89622 40300";
+const PHONE_LINK = "tel:+918962240300";
 const EMAIL = "simsraipurnet@gmail.com";
 const HOURS = "Monday to Saturday, 08:30 – 19:00";
 

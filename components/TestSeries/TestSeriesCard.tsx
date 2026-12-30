@@ -1,5 +1,24 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
+
+export interface MockTestItem {
+  id: number;
+  title: string;
+  slug: string;
+  description: string;
+  access_type: "free" | "series" | "paid";
+  test_series: number | null;
+  test_series_slug: string | null;
+  test_series_title: string | null;
+  duration_minutes: number;
+  total_marks: string;
+  question_count: number;
+  is_unlocked: boolean;
+  attempts_used: number;
+}
+
 export interface TestSeriesItem {
   id: number;
   title: string;
@@ -17,89 +36,204 @@ export interface TestSeriesItem {
 
 interface TestSeriesCardProps {
   series: TestSeriesItem;
+  tests: MockTestItem[];
   isPurchased: boolean;
   isBuying: boolean;
   onBuy: (seriesId: number) => void;
+  index?: number;
 }
 
 export default function TestSeriesCard({
   series,
+  tests,
   isPurchased,
   isBuying,
   onBuy,
+  index = 0,
 }: TestSeriesCardProps) {
+  const effectiveNum = parseFloat(series.effective_price);
+  const isFreeSeries = Number.isFinite(effectiveNum) && effectiveNum === 0;
   const hasDiscount =
+    !isFreeSeries &&
     series.discount_price !== null &&
     parseFloat(series.discount_price) < parseFloat(series.price);
 
+  const testCount = tests.length > 0 ? tests.length : series.total_tests;
+  const firstTest = tests[0] || null;
+  const [testsOpen, setTestsOpen] = useState(isPurchased || tests.length === 1);
+
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#171717] bg-[#fff3e4] shadow-[4px_4px_0px_#171717] transition-transform duration-200 hover:-translate-y-1">
+    <article
+      className="ts-card"
+      style={{ animationDelay: `${Math.min(index * 70, 350)}ms` }}
+    >
       <div>
         {series.thumbnail ? (
-          <div className="h-44 w-full overflow-hidden border-b-2 border-[#171717] bg-[#ffe3c3]">
+          <div className="h-44 w-full overflow-hidden border-b-2 border-[var(--ts-border)] bg-[var(--ts-accent-soft)]">
             <img
               src={series.thumbnail}
               alt={series.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
             />
           </div>
         ) : (
-          <div className="flex h-32 w-full items-center justify-center border-b-2 border-[#171717] bg-gradient-to-br from-[#ffe3c3] to-[#f7c894]">
-            <span className="rounded-md border border-[#171717]/30 bg-[#fff3e4] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#b45309]">
-              SIMS CBT Series
+          <div
+            className={`ts-card-banner ${
+              isFreeSeries ? "ts-card-banner--free" : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="ts-card-banner-symbol ts-card-banner-symbol--left"
+            >
+              {isFreeSeries ? "★" : "∑"}
+            </span>
+            <span
+              aria-hidden="true"
+              className="ts-card-banner-symbol ts-card-banner-symbol--right"
+            >
+              {isFreeSeries ? "π" : "∫"}
+            </span>
+            <span
+              className={`ts-banner-badge ${
+                isFreeSeries ? "ts-banner-badge--free" : ""
+              }`}
+            >
+              {isFreeSeries ? "Free Starter Series" : "SIMS CBT Series"}
             </span>
           </div>
         )}
 
-        <div className="p-6 pb-0">
+        <div className="p-6 pb-4">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-md bg-[#171717] px-2.5 py-1 font-mono text-xs font-semibold text-[#ffe3c3]">
-              {series.total_tests} CBT Tests
+            <span className="ts-chip-dark">
+              {testCount} CBT {testCount === 1 ? "Test" : "Tests"}
             </span>
-            <span className="rounded-md border border-[#171717]/30 bg-[#ffe3c3] px-2.5 py-1 font-mono text-xs font-medium text-[#171717]">
-              {series.validity_days} Days Validity
+            <span className="ts-chip-light">
+              {isPurchased
+                ? "✓ Enrolled"
+                : isFreeSeries
+                ? "Instant Access"
+                : `${series.validity_days} Days Validity`}
             </span>
           </div>
 
-          <h2 className="mb-2 text-xl font-extrabold tracking-tight text-[#171717]">
+          <h2 className="mb-2 text-xl font-extrabold tracking-tight text-[var(--ts-ink)]">
             {series.title}
           </h2>
 
-          <p className="mb-6 text-sm leading-relaxed text-[#171717]/80">
+          <p className="mb-4 text-sm leading-relaxed text-[var(--ts-muted)]">
             {series.description ||
               "Full-length NIMCET pattern Computer Based Tests with detailed performance analysis."}
           </p>
+
+          {tests.length > 0 && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setTestsOpen((prev) => !prev)}
+                className="ts-tests-toggle"
+                aria-expanded={testsOpen}
+              >
+                <span>
+                  Included CBT {tests.length === 1 ? "Test" : `Tests (${tests.length})`}
+                </span>
+                <span
+                  className={`ts-tests-chevron ${
+                    testsOpen ? "ts-tests-chevron--open" : ""
+                  }`}
+                >
+                  ▾
+                </span>
+              </button>
+
+              <div
+                className={`ts-tests-drawer ${
+                  testsOpen ? "ts-tests-drawer--open" : ""
+                }`}
+              >
+                <div className="ts-tests-drawer-inner">
+                  <ul className="mt-2.5 space-y-2">
+                    {tests.map((test) => (
+                      <li key={test.id} className="ts-test-row">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-bold text-[var(--ts-ink)]">
+                            {test.title}
+                          </p>
+                          <p className="font-mono text-[11px] text-[var(--ts-muted)]">
+                            {test.duration_minutes} mins · {test.question_count} Qs
+                            {test.attempts_used > 0
+                              ? ` · Attempted ${test.attempts_used}x`
+                              : ""}
+                          </p>
+                        </div>
+
+                        {isPurchased ? (
+                          <Link
+                            href={`/cbt/${test.slug}`}
+                            className="ts-test-mini-btn"
+                          >
+                            Start →
+                          </Link>
+                        ) : (
+                          <span className="ts-test-lock">Enroll first</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="border-t border-[#171717]/15 p-6 pt-4">
+      <div className="border-t border-[var(--ts-border)]/20 p-6 pt-4">
         <div className="mb-4 flex items-baseline gap-2.5">
-          <span className="text-2xl font-black text-[#b45309]">
-            ₹{series.effective_price}
-          </span>
-          {hasDiscount && (
-            <span className="text-sm font-medium text-[#171717]/50 line-through">
-              ₹{series.price}
-            </span>
+          {isFreeSeries ? (
+            <>
+              <span className="text-2xl font-black text-[var(--ts-free-ink)]">
+                FREE
+              </span>
+              <span className="font-mono text-xs font-semibold text-[var(--ts-muted)]">
+                No payment required
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="text-2xl font-black text-[var(--ts-accent)]">
+                ₹{series.effective_price}
+              </span>
+              {hasDiscount && (
+                <span className="text-sm font-medium text-[var(--ts-muted)] line-through">
+                  ₹{series.price}
+                </span>
+              )}
+            </>
           )}
         </div>
 
         {isPurchased ? (
-          <button
-            type="button"
-            disabled
-            className="w-full cursor-default rounded-xl border-2 border-[#171717] bg-[#171717]/10 px-4 py-2.5 text-sm font-bold text-[#171717]"
-          >
-            Already Purchased
-          </button>
+          firstTest ? (
+            <Link
+              href={`/cbt/${firstTest.slug}`}
+              className={`ts-cta ${isFreeSeries ? "ts-cta--free" : ""}`}
+            >
+              {isFreeSeries ? "Start Test →" : "Continue Series →"}
+            </Link>
+          ) : (
+            <button type="button" disabled className="ts-cta">
+              Enrolled
+            </button>
+          )
         ) : (
           <button
             type="button"
             disabled={isBuying}
             onClick={() => onBuy(series.id)}
-            className="w-full cursor-pointer rounded-xl border-2 border-[#171717] bg-[#171717] px-4 py-2.5 text-sm font-bold text-[#ffe3c3] transition-colors hover:bg-[#b45309] hover:border-[#b45309] disabled:cursor-not-allowed disabled:opacity-60"
+            className={`ts-cta ${isFreeSeries ? "ts-cta--free" : ""}`}
           >
-            {isBuying ? "Creating Order..." : "Enroll Now"}
+            {isFreeSeries ? "Enroll Free →" : "Enroll Now →"}
           </button>
         )}
       </div>

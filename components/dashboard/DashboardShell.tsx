@@ -6,10 +6,13 @@ import StudentDashboard from "./StudentDashboard";
 import StaffDashboard from "./StaffDashboard";
 import AdminDashboard from "./AdminDashboard";
 
-interface AuthUser {
+export interface AuthUser {
   id: number;
   username: string;
+  first_name?: string;
+  last_name?: string;
   email: string;
+  phone_number?: string;
   role?: "student" | "staff" | "admin";
   is_staff?: boolean;
   is_superuser?: boolean;
@@ -27,8 +30,9 @@ export default function DashboardShell() {
           router.replace("/auth/login");
           return;
         }
-        const data: AuthUser = await res.json();
-        setUser(data);
+        const data = await res.json();
+        const resolved: AuthUser = data?.user || data;
+        setUser(resolved);
       })
       .catch(() => router.replace("/auth/login"))
       .finally(() => setLoading(false));
@@ -48,6 +52,9 @@ export default function DashboardShell() {
 
   const isAdmin = user.role === "admin" || Boolean(user.is_superuser);
   const isStaff = user.role === "staff" || Boolean(user.is_staff);
+  const displayName =
+    [user.first_name, user.last_name].filter(Boolean).join(" ").trim() ||
+    user.username;
 
   return (
     <div className="space-y-6">
@@ -57,17 +64,17 @@ export default function DashboardShell() {
             {isAdmin ? "Admin" : isStaff ? "Staff" : "Student"} Dashboard
           </span>
           <h1 className="mt-2 text-3xl font-black tracking-tight">
-            SIMS Raipur Dashboard
+            Welcome, <span className="text-[#b45309]">{displayName}</span>
           </h1>
         </div>
       </header>
 
       {isAdmin ? (
-        <AdminDashboard username={user.username} />
+        <AdminDashboard username={displayName} />
       ) : isStaff ? (
-        <StaffDashboard username={user.username} />
+        <StaffDashboard username={displayName} />
       ) : (
-        <StudentDashboard username={user.username} />
+        <StudentDashboard user={user} onUserUpdated={setUser} />
       )}
     </div>
   );

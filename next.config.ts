@@ -17,14 +17,11 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
 
   allowedDevOrigins: [
-<<<<<<< HEAD
-    "192.168.29.249",
-    "127.0.0.1",
-=======
->>>>>>> edb5d3c691478dc01e2cbde16559a7d1f096c99b
     "localhost",
     "127.0.0.1",
     '10.213.177.4',
+    "jw8w8l2z-3000.inc1.devtunnels.ms",
+    "*.devtunnels.ms",
   ],
 
   async rewrites() {

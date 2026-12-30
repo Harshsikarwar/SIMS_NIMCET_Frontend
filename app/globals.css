@@ -3,6 +3,8 @@
 :root {
   --background: #ffe3c3;
   --foreground: #171717;
+  --surface: #fff3e4;
+  --accent: #b45309;
 }
 
 @theme inline {
@@ -12,17 +14,188 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffe3c3;
-    --foreground: #171717;
-  }
+html[data-theme="dark"] {
+  --background: #141210;
+  --foreground: #ffe3c3;
+  --surface: #1f1b18;
+  --accent: #f59e0b;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Dark theme adaptation for Tailwind utility surfaces & text */
+html[data-theme="dark"] .bg-\[\#ffe3c3\] {
+  background-color: #141210 !important;
+}
+html[data-theme="dark"] .bg-\[\#fff3e4\] {
+  background-color: #1f1b18 !important;
+}
+html[data-theme="dark"] .bg-\[\#ffe3c3\]\/60,
+html[data-theme="dark"] .bg-\[\#ffe3c3\]\/50 {
+  background-color: rgba(255, 227, 195, 0.08) !important;
+}
+html[data-theme="dark"] .text-\[\#171717\] {
+  color: #ffe3c3 !important;
+}
+html[data-theme="dark"] .text-\[\#171717\]\/80,
+html[data-theme="dark"] .text-\[\#171717\]\/75,
+html[data-theme="dark"] .text-\[\#171717\]\/70,
+html[data-theme="dark"] .text-\[\#171717\]\/65 {
+  color: rgba(255, 227, 195, 0.78) !important;
+}
+html[data-theme="dark"] .border-\[\#171717\] {
+  border-color: rgba(255, 227, 195, 0.35) !important;
+}
+html[data-theme="dark"] .bg-\[\#171717\] {
+  background-color: #b45309 !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .text-\[\#b45309\] {
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #141210 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.35) !important;
+}
+
+/* Override component-level CSS variables in dark mode */
+html[data-theme="dark"] * {
+  --ab-bg: #141210;
+  --ab-ink: #ffe3c3;
+  --ab-title: #fbbf24;
+  --ab-muted: rgba(255, 227, 195, 0.78);
+  --ab-accent: #f59e0b;
+  --ab-card: rgba(31, 27, 24, 0.9);
+
+  --eq-bg: #141210;
+  --eq-ink: #ffe3c3;
+  --eq-title: #fbbf24;
+  --eq-muted: rgba(255, 227, 195, 0.78);
+  --eq-accent: #f59e0b;
+  --eq-card: rgba(31, 27, 24, 0.9);
+
+  --es-bg: #141210;
+  --es-ink: #ffe3c3;
+  --es-title: #fbbf24;
+  --es-muted: rgba(255, 227, 195, 0.78);
+  --es-accent: #f59e0b;
+
+  --ft-bg: #141210;
+  --ft-ink: #ffe3c3;
+  --ft-title: #fbbf24;
+  --ft-muted: rgba(255, 227, 195, 0.78);
+  --ft-accent: #f59e0b;
+
+  --nh-ink: #ffe3c3;
+  --nh-title: #fbbf24;
+  --nh-muted: rgba(255, 227, 195, 0.78);
+  --nh-card: rgba(31, 27, 24, 0.9);
+
+  --sy-bg: #141210;
+  --sy-ink: #ffe3c3;
+  --sy-title: #fbbf24;
+  --sy-muted: rgba(255, 227, 195, 0.78);
+  --sy-accent: #f59e0b;
+  --sy-card: rgba(31, 27, 24, 0.9);
+}
+
+/* Header, component sections, cards, typography, and auth pages in dark mode */
+html[data-theme="dark"] .sims-header {
+  background: #141210 !important;
+  border-bottom-color: rgba(255, 227, 195, 0.2) !important;
+}
+html[data-theme="dark"] .sims-header .logo-text,
+html[data-theme="dark"] .sims-header .nav-link {
+  color: #ffe3c3 !important;
+}
+html[data-theme="dark"] .sims-header .menu-toggle span {
+  background: #ffe3c3 !important;
+}
+html[data-theme="dark"] .sims-header .header-nav.nav-open {
+  background: #141210 !important;
+}
+html[data-theme="dark"] .nimcet-offerings,
+html[data-theme="dark"] .nimcet-overview,
+html[data-theme="dark"] .about-nimcet,
+html[data-theme="dark"] .about-sims,
+html[data-theme="dark"] .enquiry,
+html[data-theme="dark"] .explore-subjects,
+html[data-theme="dark"] .sims-footer,
+html[data-theme="dark"] .nh-hero,
+html[data-theme="dark"] .hero-banner,
+html[data-theme="dark"] .nimcet-syllabus,
+html[data-theme="dark"] .test-series-display,
+html[data-theme="dark"] .test-series-catalog,
+html[data-theme="dark"] .login-page,
+html[data-theme="dark"] .signup-page,
+html[data-theme="dark"] .forgot-page {
+  background: #141210 !important;
+  color: #ffe3c3 !important;
+}
+html[data-theme="dark"] .offering-card,
+html[data-theme="dark"] .offerings-highlight,
+html[data-theme="dark"] .about-highlight-card,
+html[data-theme="dark"] .es-card,
+html[data-theme="dark"] .ab-card,
+html[data-theme="dark"] .eq-card,
+html[data-theme="dark"] .eq-form,
+html[data-theme="dark"] .eq-contact,
+html[data-theme="dark"] .eq-location,
+html[data-theme="dark"] .sy-card,
+html[data-theme="dark"] .nh-card,
+html[data-theme="dark"] .nh-tag,
+html[data-theme="dark"] .nh-chips span,
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .signup-card,
+html[data-theme="dark"] .forgot-card {
+  background: #1f1b18 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+
+/* Ensure headings, paragraphs, and table text are light in dark mode */
+html[data-theme="dark"] :is(h1, h2, h3, h4, p, li, dt, dd, label, th, td, strong, small) {
+  color: #ffe3c3 !important;
+}
+html[data-theme="dark"] :is(h1, h2, h3) span {
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] .offerings-eyebrow,
+html[data-theme="dark"] .highlight-label,
+html[data-theme="dark"] .about-eyebrow,
+html[data-theme="dark"] .about-label,
+html[data-theme="dark"] .highlight-number {
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] .offerings-bg span,
+html[data-theme="dark"] .eq-bg span,
+html[data-theme="dark"] .ab-bg span {
+  color: rgba(255, 227, 195, 0.08) !important;
+}
+html[data-theme="dark"] .nh-btn-p,
+html[data-theme="dark"] .ab-button {
+  background: #b45309 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-cbt-fullscreen="true"] .sims-header,
+html[data-cbt-fullscreen="true"] .sims-footer {
+  display: none !important;
 }
 
 html {
