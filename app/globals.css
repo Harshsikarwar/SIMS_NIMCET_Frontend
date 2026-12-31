@@ -31,12 +31,54 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] .bg-\[\#ffe3c3\] {
   background-color: #141210 !important;
 }
-html[data-theme="dark"] .bg-\[\#fff3e4\] {
+html[data-theme="dark"] .bg-\[\#fff3e4\],
+html[data-theme="dark"] .bg-\[\#fff3e4\]\/80,
+html[data-theme="dark"] .bg-\[\#fff3e4\]\/60,
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/80 {
   background-color: #1f1b18 !important;
 }
+html[data-theme="dark"] .bg-\[\#ffe3c3\]\/70,
 html[data-theme="dark"] .bg-\[\#ffe3c3\]\/60,
-html[data-theme="dark"] .bg-\[\#ffe3c3\]\/50 {
+html[data-theme="dark"] .bg-\[\#ffe3c3\]\/50,
+html[data-theme="dark"] .bg-\[\#ffe3c3\]\/40 {
   background-color: rgba(255, 227, 195, 0.08) !important;
+}
+html[data-theme="dark"] .bg-\[\#f7c894\],
+html[data-theme="dark"] .bg-\[\#f7c894\]\/70 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+html[data-theme="dark"] .bg-red-100 {
+  background-color: rgba(153, 27, 27, 0.35) !important;
+  color: #fecaca !important;
+  border-color: #f87171 !important;
+}
+html[data-theme="dark"] .bg-emerald-100 {
+  background-color: rgba(6, 95, 70, 0.35) !important;
+  color: #a7f3d0 !important;
+  border-color: #34d399 !important;
+}
+html[data-theme="dark"] .bg-amber-100,
+html[data-theme="dark"] .bg-yellow-100,
+html[data-theme="dark"] .bg-orange-100 {
+  background-color: rgba(180, 83, 9, 0.3) !important;
+  color: #fde68a !important;
+  border-color: #f59e0b !important;
+}
+html[data-theme="dark"] .text-red-900,
+html[data-theme="dark"] .text-red-800,
+html[data-theme="dark"] .text-red-700 {
+  color: #fca5a5 !important;
+}
+html[data-theme="dark"] .text-emerald-950,
+html[data-theme="dark"] .text-emerald-900,
+html[data-theme="dark"] .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .text-amber-950,
+html[data-theme="dark"] .text-amber-900 {
+  color: #fde68a !important;
 }
 html[data-theme="dark"] .text-\[\#171717\] {
   color: #ffe3c3 !important;
@@ -49,6 +91,10 @@ html[data-theme="dark"] .text-\[\#171717\]\/65 {
 }
 html[data-theme="dark"] .border-\[\#171717\] {
   border-color: rgba(255, 227, 195, 0.35) !important;
+}
+html[data-theme="dark"] .border-\[\#171717\]\/20,
+html[data-theme="dark"] .border-\[\#171717\]\/30 {
+  border-color: rgba(255, 227, 195, 0.2) !important;
 }
 html[data-theme="dark"] .bg-\[\#171717\] {
   background-color: #b45309 !important;
@@ -131,6 +177,8 @@ html[data-theme="dark"] .sims-footer,
 html[data-theme="dark"] .nh-hero,
 html[data-theme="dark"] .hero-banner,
 html[data-theme="dark"] .nimcet-syllabus,
+html[data-theme="dark"] .nimcet-catalog,
+html[data-theme="dark"] .nimcet-packages,
 html[data-theme="dark"] .test-series-display,
 html[data-theme="dark"] .test-series-catalog,
 html[data-theme="dark"] .login-page,
@@ -151,13 +199,51 @@ html[data-theme="dark"] .eq-location,
 html[data-theme="dark"] .sy-card,
 html[data-theme="dark"] .nh-card,
 html[data-theme="dark"] .nh-tag,
+html[data-theme="dark"] .nh-core,
 html[data-theme="dark"] .nh-chips span,
+html[data-theme="dark"] .catalog-card,
+html[data-theme="dark"] .package-card,
+html[data-theme="dark"] .package-includes,
+html[data-theme="dark"] .packages-bottom,
+html[data-theme="dark"] .login-book,
 html[data-theme="dark"] .login-card,
 html[data-theme="dark"] .signup-card,
 html[data-theme="dark"] .forgot-card {
   background: #1f1b18 !important;
   color: #ffe3c3 !important;
   border-color: rgba(255, 227, 195, 0.28) !important;
+}
+html[data-theme="dark"] .catalog-icon,
+html[data-theme="dark"] .catalog-tag,
+html[data-theme="dark"] .catalog-code,
+html[data-theme="dark"] .benefit-symbol,
+html[data-theme="dark"] .include-icon,
+html[data-theme="dark"] .login-google,
+html[data-theme="dark"] .signup-google,
+html[data-theme="dark"] .nh-btn-s,
+html[data-theme="dark"] .nh-arrow {
+  background: rgba(255, 227, 195, 0.08) !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+html[data-theme="dark"] .login-divider span,
+html[data-theme="dark"] .signup-divider span {
+  background: #1f1b18 !important;
+  color: rgba(255, 227, 195, 0.7) !important;
+}
+html[data-theme="dark"] .catalog-card.is-featured,
+html[data-theme="dark"] .package-card.popular-package {
+  background: #2a2119 !important;
+  border-color: #f59e0b !important;
+}
+html[data-theme="dark"] .catalog-button,
+html[data-theme="dark"] .package-button,
+html[data-theme="dark"] .login-submit,
+html[data-theme="dark"] .signup-submit,
+html[data-theme="dark"] .forgot-submit {
+  background: #b45309 !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
 }
 
 /* Ensure headings, paragraphs, and table text are light in dark mode */
@@ -196,6 +282,10 @@ body {
 html[data-cbt-fullscreen="true"] .sims-header,
 html[data-cbt-fullscreen="true"] .sims-footer {
   display: none !important;
+}
+
+html[data-theme="dark"] {
+  scrollbar-color: #b45309 #141210;
 }
 
 html {

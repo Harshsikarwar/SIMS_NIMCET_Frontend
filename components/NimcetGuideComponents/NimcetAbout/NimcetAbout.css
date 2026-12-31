@@ -297,3 +297,24 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .about-nimcet {
+  background: #141210;
+  color: #ffe3c3;
+}
+
+html[data-theme="dark"] .about-highlight-card,
+html[data-theme="dark"] .about-nimcet .info-card {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .about-eyebrow,
+html[data-theme="dark"] .about-label {
+  color: #fbbf24;
+}

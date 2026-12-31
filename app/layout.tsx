@@ -1,4 +1,5 @@
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import ConditionalHeader from "@/components/ConditionalHeader/ConditionalHeader";
@@ -61,9 +62,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <ConditionalHeader />
+        <Suspense fallback={null}>
+          <ConditionalHeader />
+        </Suspense>
         {children}
-        <ConditionalFooter/>
+        <Suspense fallback={null}>
+          <ConditionalFooter />
+        </Suspense>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, RefObject, TouchEvent } from "react";
+import Link from "next/link";
 import "./HeroBanner.css";
 
 export interface NimcetHeroBannerLinks {
@@ -176,7 +177,7 @@ export default function HeroBanner({
   autoplayMs = 5000,
   fullBleed = true,
 }: NimcetHeroBannerProps) {
-  const { cbt = "#cbt", waitlist = "#waitlist" } = links;
+  const { cbt = "/test-series", waitlist = "/enquiry" } = links;
 
   const heroRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -264,9 +265,9 @@ export default function HeroBanner({
               and instant performance analysis.
             </p>
             <div className="nh-btns nh-r" style={vars({ "--d": ".9s" })}>
-              <a className="nh-btn nh-btn-p" href={cbt}>
+              <Link className="nh-btn nh-btn-p" href={cbt}>
                 💻 Buy CBT Test Series
-              </a>
+              </Link>
             </div>
             <div className="nh-chips nh-r" style={vars({ "--d": "1.05s" })}>
               <span>Exam-style interface</span>
@@ -354,12 +355,12 @@ export default function HeroBanner({
               waitlist to hear first when admissions open.
             </p>
             <div className="nh-btns nh-r" style={vars({ "--d": ".8s" })}>
-              <a className="nh-btn nh-btn-p" href={waitlist}>
-                🔔 Notify me
-              </a>
-              <a className="nh-btn nh-btn-s" href={cbt}>
+              <Link className="nh-btn nh-btn-p" href={waitlist}>
+                Enquire Now
+              </Link>
+              <Link className="nh-btn nh-btn-s" href={cbt}>
                 Start with the test series
-              </a>
+              </Link>
             </div>
             <div className="nh-chips nh-r" style={vars({ "--d": "1s" })}>
               <span>Maths</span>

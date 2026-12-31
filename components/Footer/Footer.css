@@ -271,6 +271,7 @@
 
 .ft-social-icon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 46px;
   height: 46px;
@@ -586,4 +587,63 @@
   .ft-top:hover span {
     transform: none;
   }
+}
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nimcet-footer {
+  --ft-bg: #141210;
+  --ft-ink: #ffe3c3;
+  --ft-title: #fbbf24;
+  --ft-muted: rgba(255, 227, 195, 0.78);
+  --ft-accent: #f59e0b;
+  background: var(--ft-bg);
+  color: var(--ft-ink);
+  border-top-color: rgba(255, 227, 195, 0.22);
+}
+
+html[data-theme="dark"] .ft-bg span,
+html[data-theme="dark"] .ft-bg span.is-code {
+  color: rgba(255, 227, 195, 0.07);
+}
+
+html[data-theme="dark"] .ft-about {
+  color: var(--ft-muted);
+}
+
+html[data-theme="dark"] .ft-col h4::after {
+  background: rgba(255, 227, 195, 0.35);
+}
+
+html[data-theme="dark"] .ft-code,
+html[data-theme="dark"] .ft-logo-fallback {
+  background: #2a2119;
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .ft-social-icon,
+html[data-theme="dark"] .ft-site-link,
+html[data-theme="dark"] .ft-site-link:hover,
+html[data-theme="dark"] .ft-top:hover {
+  background: #2a2119 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+
+html[data-theme="dark"] .ft-bottom {
+  background: #0f0d0b !important;
+  color: rgba(255, 227, 195, 0.85) !important;
+  border-top: 1px solid rgba(255, 227, 195, 0.18) !important;
+}
+
+html[data-theme="dark"] .ft-bottom p,
+html[data-theme="dark"] .ft-bottom code,
+html[data-theme="dark"] .ft-bottom .ft-top {
+  color: #ffe3c3 !important;
+}
+
+html[data-theme="dark"] .ft-social-icon {
+  box-shadow: 3px 3px 0 #0a0908 !important;
 }

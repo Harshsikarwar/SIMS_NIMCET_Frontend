@@ -277,3 +277,52 @@
     transition: none !important;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .sims-header {
+  background-color: rgba(20, 18, 16, 0.94);
+  border-color: rgba(255, 227, 195, 0.2);
+}
+
+html[data-theme="dark"] .sims-header .logo-text,
+html[data-theme="dark"] .sims-header .nav-link {
+  color: #ffe3c3;
+}
+
+html[data-theme="dark"] .sims-header .nav-link::after {
+  background: #fbbf24;
+}
+
+html[data-theme="dark"] .sims-header .nav-link:hover {
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .sims-header .login-button {
+  background: #b45309;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .sims-header .login-button:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .sims-header .menu-toggle {
+  border-color: rgba(255, 227, 195, 0.3);
+}
+
+html[data-theme="dark"] .sims-header .menu-toggle span {
+  background: #ffe3c3;
+}
+
+html[data-theme="dark"] .sims-header .header-nav.nav-open {
+  background: rgba(20, 18, 16, 0.98);
+  border-bottom-color: rgba(255, 227, 195, 0.2);
+}
+
+html[data-theme="dark"] .sims-header .header-nav.nav-open .nav-link {
+  border-bottom-color: rgba(255, 227, 195, 0.12);
+}

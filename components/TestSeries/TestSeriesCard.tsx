@@ -3,6 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 
+export interface AttemptSummary {
+  session_id: number;
+  attempt_number: number;
+  status: "in_progress" | "submitted" | "auto_submitted";
+  score: string | null;
+  started_at: string | null;
+  submitted_at: string | null;
+}
+
 export interface MockTestItem {
   id: number;
   title: string;
@@ -14,9 +23,11 @@ export interface MockTestItem {
   test_series_title: string | null;
   duration_minutes: number;
   total_marks: string;
+  max_attempts?: number;
   question_count: number;
   is_unlocked: boolean;
   attempts_used: number;
+  attempts?: AttemptSummary[];
 }
 
 export interface TestSeriesItem {
@@ -59,8 +70,7 @@ export default function TestSeriesCard({
     parseFloat(series.discount_price) < parseFloat(series.price);
 
   const testCount = tests.length > 0 ? tests.length : series.total_tests;
-  const firstTest = tests[0] || null;
-  const [testsOpen, setTestsOpen] = useState(isPurchased || tests.length === 1);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   return (
     <article
@@ -69,7 +79,7 @@ export default function TestSeriesCard({
     >
       <div>
         {series.thumbnail ? (
-          <div className="h-44 w-full overflow-hidden border-b-2 border-[var(--ts-border)] bg-[var(--ts-accent-soft)]">
+          <div className="h-28 w-full overflow-hidden border-b-2 border-[var(--ts-border)] bg-[var(--ts-accent-soft)]">
             <img
               src={series.thumbnail}
               alt={series.title}
@@ -104,8 +114,8 @@ export default function TestSeriesCard({
           </div>
         )}
 
-        <div className="p-6 pb-4">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="p-4 pb-3">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span className="ts-chip-dark">
               {testCount} CBT {testCount === 1 ? "Test" : "Tests"}
             </span>
@@ -118,42 +128,50 @@ export default function TestSeriesCard({
             </span>
           </div>
 
-          <h2 className="mb-2 text-xl font-extrabold tracking-tight text-[var(--ts-ink)]">
+          <h2 className="text-lg font-extrabold leading-snug tracking-tight text-[var(--ts-ink)]">
             {series.title}
           </h2>
 
-          <p className="mb-4 text-sm leading-relaxed text-[var(--ts-muted)]">
-            {series.description ||
-              "Full-length NIMCET pattern Computer Based Tests with detailed performance analysis."}
-          </p>
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((prev) => !prev)}
+            className="ts-details-toggle mt-3"
+            aria-expanded={detailsOpen}
+          >
+            <span>{detailsOpen ? "See less" : "See more"}</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`ts-details-arrow ${
+                detailsOpen ? "ts-details-arrow--open" : ""
+              }`}
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
 
-          {tests.length > 0 && (
-            <div className="mt-4">
-              <button
-                type="button"
-                onClick={() => setTestsOpen((prev) => !prev)}
-                className="ts-tests-toggle"
-                aria-expanded={testsOpen}
-              >
-                <span>
-                  Included CBT {tests.length === 1 ? "Test" : `Tests (${tests.length})`}
-                </span>
-                <span
-                  className={`ts-tests-chevron ${
-                    testsOpen ? "ts-tests-chevron--open" : ""
-                  }`}
-                >
-                  ▾
-                </span>
-              </button>
+          <div
+            className={`ts-tests-drawer ${
+              detailsOpen ? "ts-tests-drawer--open" : ""
+            }`}
+          >
+            <div className="ts-tests-drawer-inner">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ts-muted)]">
+                {series.description ||
+                  "Full-length NIMCET pattern Computer Based Tests with detailed performance analysis."}
+              </p>
 
-              <div
-                className={`ts-tests-drawer ${
-                  testsOpen ? "ts-tests-drawer--open" : ""
-                }`}
-              >
-                <div className="ts-tests-drawer-inner">
-                  <ul className="mt-2.5 space-y-2">
+              {tests.length > 0 && (
+                <div className="mt-3">
+                  <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ts-muted)]">
+                    Included CBT {tests.length === 1 ? "Test" : `Tests (${tests.length})`}
+                  </p>
+                  <ul className="space-y-2">
                     {tests.map((test) => (
                       <li key={test.id} className="ts-test-row">
                         <div className="min-w-0">
@@ -182,14 +200,14 @@ export default function TestSeriesCard({
                     ))}
                   </ul>
                 </div>
-              </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-[var(--ts-border)]/20 p-6 pt-4">
-        <div className="mb-4 flex items-baseline gap-2.5">
+      <div className="border-t border-[var(--ts-border)]/20 p-4 pt-3">
+        <div className="mb-3 flex items-baseline gap-2.5">
           {isFreeSeries ? (
             <>
               <span className="text-2xl font-black text-[var(--ts-free-ink)]">
@@ -214,18 +232,12 @@ export default function TestSeriesCard({
         </div>
 
         {isPurchased ? (
-          firstTest ? (
-            <Link
-              href={`/cbt/${firstTest.slug}`}
-              className={`ts-cta ${isFreeSeries ? "ts-cta--free" : ""}`}
-            >
-              {isFreeSeries ? "Start Test →" : "Continue Series →"}
-            </Link>
-          ) : (
-            <button type="button" disabled className="ts-cta">
-              Enrolled
-            </button>
-          )
+          <Link
+            href={`/test-series/${series.slug}`}
+            className={`ts-cta ${isFreeSeries ? "ts-cta--free" : ""}`}
+          >
+            {isFreeSeries ? "Start Test →" : "Continue Series →"}
+          </Link>
         ) : (
           <button
             type="button"

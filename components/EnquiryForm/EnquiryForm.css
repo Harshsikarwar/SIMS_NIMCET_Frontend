@@ -955,3 +955,62 @@
     transform: none;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .enquiry {
+  --eq-bg: #141210;
+  --eq-ink: #ffe3c3;
+  --eq-title: #fbbf24;
+  --eq-muted: rgba(255, 227, 195, 0.78);
+  --eq-accent: #f59e0b;
+  --eq-card: #1f1b18;
+  background: var(--eq-bg);
+  color: var(--eq-ink);
+}
+
+html[data-theme="dark"] .eq-bg span,
+html[data-theme="dark"] .eq-bg span.is-code {
+  color: rgba(255, 227, 195, 0.08);
+}
+
+html[data-theme="dark"] .eq-heading > p {
+  color: var(--eq-muted);
+}
+
+html[data-theme="dark"] .eq-card {
+  background: #1f1b18;
+  color: var(--eq-ink);
+  border-color: rgba(255, 227, 195, 0.28);
+  box-shadow: 8px 8px 0 #0a0908;
+}
+
+html[data-theme="dark"] .eq-field input,
+html[data-theme="dark"] .eq-field select,
+html[data-theme="dark"] .eq-field textarea {
+  background: #141210;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.3);
+}
+
+html[data-theme="dark"] .eq-typed {
+  background: #2a2119;
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .eq-field textarea:focus,
+html[data-theme="dark"] .eq-option:hover,
+html[data-theme="dark"] .eq-option-icon,
+html[data-theme="dark"] .eq-map {
+  background: #1f1b18 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+
+html[data-theme="dark"] .eq-alert {
+  background: rgba(153, 27, 27, 0.35) !important;
+  color: #fecaca !important;
+  border-color: #f87171 !important;
+}

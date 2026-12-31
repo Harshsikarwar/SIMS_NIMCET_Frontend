@@ -4,8 +4,10 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import "./Signup.css";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Script from "next/script";
 import GuestOnly from "@/components/GuestOnly/GuestOnly";
+import { checkAuth } from "@/utils/auth";
 
 const API_URL = "";
 
@@ -63,6 +65,10 @@ const floaters: Array<{ s: string; x: number; y: number; size: number; delay: nu
    This reads all of them so the real reason is shown instead of a generic message. */
 const NETWORK_ERROR_MESSAGE =
   "Cannot reach the server. Please check your internet connection and try again.";
+const TIMEOUT_ERROR_MESSAGE =
+  "The server took too long to respond. Your request may still have gone through — please try logging in or retry in a moment.";
+const ALREADY_EXISTS_REGEX = /already (exists|registered)/i;
+const REQUEST_TIMEOUT_MS = 30000;
 
 function collectMessages(value: unknown, out: string[] = [], depth = 0): string[] {
   if (value == null || depth > 3) return out;
@@ -115,6 +121,10 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const [activeAction, setActiveAction] = useState<
+    null | "otp" | "verify" | "signup" | "google"
+  >(null);
+  const [alreadyRegistered, setAlreadyRegistered] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -148,11 +158,17 @@ export default function Signup() {
   const waitingForSameEmail =
     secondsLeft > 0 && email.trim().toLowerCase() === otpEmail;
 
-  // Common API request function
+  // Common API request function with timeout
   const request = async (
     endpoint: string,
     payload: object
   ): Promise<ApiResponse> => {
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS
+    );
+
     let response: Response;
 
     try {
@@ -160,14 +176,20 @@ export default function Signup() {
         method: "POST",
         credentials: "include",
         cache: "no-store",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
       });
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        throw new Error(TIMEOUT_ERROR_MESSAGE);
+      }
       throw new Error(NETWORK_ERROR_MESSAGE);
+    } finally {
+      window.clearTimeout(timeoutId);
     }
 
     // Read the body as text first so an HTML error page never breaks parsing
@@ -188,8 +210,11 @@ export default function Signup() {
 
   // Send OTP
   const handleSendOTP = async () => {
+    if (loading) return;
+
     setError("");
     setMessage("");
+    setAlreadyRegistered(false);
 
     const normalizedEmail = email.trim().toLowerCase();
 
@@ -209,6 +234,7 @@ export default function Signup() {
     }
 
     setLoading(true);
+    setActiveAction("otp");
 
     try {
       const data = await request("/api/auth/resend-otp/", {
@@ -227,18 +253,29 @@ export default function Signup() {
         data.detail || data.message || "OTP sent successfully."
       );
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to send OTP."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Unable to send OTP.";
+      if (ALREADY_EXISTS_REGEX.test(msg)) {
+        setAlreadyRegistered(true);
+        setError(
+          "An account with this email is already registered. Please log in instead."
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
+      setActiveAction(null);
     }
   };
 
   // Verify OTP
   const handleVerifyOTP = async () => {
+    if (loading) return;
+
     setError("");
     setMessage("");
+    setAlreadyRegistered(false);
 
     if (!otp.trim()) {
       setError("Please enter the OTP.");
@@ -246,6 +283,7 @@ export default function Signup() {
     }
 
     setLoading(true);
+    setActiveAction("verify");
 
     try {
       const data = await request("/api/auth/verify-email/", {
@@ -262,11 +300,18 @@ export default function Signup() {
         data.detail || data.message || "Email verified successfully."
       );
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Invalid OTP."
-      );
+      const msg = err instanceof Error ? err.message : "Invalid OTP.";
+      if (ALREADY_EXISTS_REGEX.test(msg)) {
+        setAlreadyRegistered(true);
+        setError(
+          "An account with this email is already registered. Please log in instead."
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
+      setActiveAction(null);
     }
   };
 
@@ -274,8 +319,11 @@ export default function Signup() {
   const handleSignup = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (loading) return;
+
     setError("");
     setMessage("");
+    setAlreadyRegistered(false);
 
     if (!emailVerified) {
       setError("Please verify your email first.");
@@ -298,6 +346,7 @@ export default function Signup() {
     }
 
     setLoading(true);
+    setActiveAction("signup");
 
     try {
       const data = await request("/api/auth/register/", {
@@ -322,11 +371,34 @@ export default function Signup() {
       router.refresh();
 
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Signup failed."
-      );
+      const msg = err instanceof Error ? err.message : "Signup failed.";
+      const isAlreadyExists = ALREADY_EXISTS_REGEX.test(msg);
+      const isNetworkOrTimeout =
+        msg === TIMEOUT_ERROR_MESSAGE || msg === NETWORK_ERROR_MESSAGE;
+
+      // Under server load, the account may have been created and cookies set
+      // even if the client lost the response or timed out. Verify session first.
+      if (isAlreadyExists || isNetworkOrTimeout) {
+        const session = await checkAuth();
+        if (session.authenticated === true) {
+          window.dispatchEvent(new Event("auth-changed"));
+          router.replace("/");
+          router.refresh();
+          return;
+        }
+      }
+
+      if (isAlreadyExists) {
+        setAlreadyRegistered(true);
+        setError(
+          "This email is already registered. Your account may have already been created — please log in instead."
+        );
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
+      setActiveAction(null);
     }
   };
 
@@ -335,6 +407,7 @@ export default function Signup() {
     setEmail(value);
     setOtpSent(false);
     setEmailVerified(false);
+    setAlreadyRegistered(false);
     setOtp("");
     setError("");
     setMessage("");
@@ -542,7 +615,7 @@ export default function Signup() {
                   (!otpSent && waitingForSameEmail)
                 }
               >
-                {loading
+                {activeAction === "otp" || activeAction === "verify"
                   ? "Please wait..."
                   : emailVerified
                     ? "Verified ✓"
@@ -676,7 +749,20 @@ export default function Signup() {
 
           {/* Messages */}
           {error && (
-            <div className="signup-alert error" role="alert">{error}</div>
+            <div className="signup-alert error" role="alert">
+              <span>{error}</span>
+              {alreadyRegistered && (
+                <>
+                  {" "}
+                  <Link
+                    href="/auth/login"
+                    style={{ fontWeight: 700, textDecoration: "underline" }}
+                  >
+                    Go to Login →
+                  </Link>
+                </>
+              )}
+            </div>
           )}
 
           {message && (
@@ -689,7 +775,9 @@ export default function Signup() {
             className="signup-submit"
             disabled={loading || !emailVerified}
           >
-            {loading ? "Creating account..." : "Create Account"}
+            {activeAction === "signup"
+              ? "Creating account..."
+              : "Create Account"}
           </button>
 
           <div className="signup-divider">

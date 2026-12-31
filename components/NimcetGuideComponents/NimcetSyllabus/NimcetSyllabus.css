@@ -1109,3 +1109,41 @@
     transform: none;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nimcet-syllabus {
+  --sy-bg: #141210;
+  --sy-ink: #ffe3c3;
+  --sy-title: #fbbf24;
+  --sy-muted: rgba(255, 227, 195, 0.78);
+  --sy-accent: #f59e0b;
+  --sy-card: #1f1b18;
+  background: var(--sy-bg);
+  color: var(--sy-ink);
+}
+
+html[data-theme="dark"] .sy-card {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .syllabus-revision,
+html[data-theme="dark"] .syllabus-footer-note,
+html[data-theme="dark"] .subject-tab:hover,
+html[data-theme="dark"] .syllabus-unit:hover,
+html[data-theme="dark"] .syllabus-unit.unit-expanded {
+  background: #1f1b18 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+
+html[data-theme="dark"] .question-count,
+html[data-theme="dark"] .unit-plus {
+  background: #2a2119 !important;
+  color: #fbbf24 !important;
+  border-color: rgba(255, 227, 195, 0.3) !important;
+}

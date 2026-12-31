@@ -354,3 +354,47 @@
   }
   .nh-dot.nh-on::after { transform: scaleX(1); }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nh-hero {
+  --nh-ink: #ffe3c3;
+  --nh-title: #fbbf24;
+  --nh-muted: rgba(255, 227, 195, 0.78);
+  --nh-card: #1f1b18;
+  --nh-line: rgba(255, 227, 195, 0.28);
+  background: radial-gradient(120% 140% at 85% 0%, #2a2018 0%, #141210 60%, #0f0d0b 100%);
+  color: var(--nh-ink);
+}
+
+html[data-theme="dark"] .nh-tag {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+html[data-theme="dark"] .nh-tag i {
+  background: #fbbf24;
+}
+
+html[data-theme="dark"] .nh-btn-p {
+  background: #b45309;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .nh-btn-s,
+html[data-theme="dark"] .nh-arrow,
+html[data-theme="dark"] .nh-chips span,
+html[data-theme="dark"] .nh-card,
+html[data-theme="dark"] .nh-core {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .nh-arrow:hover {
+  background: #2a2119 !important;
+  color: #fbbf24 !important;
+}

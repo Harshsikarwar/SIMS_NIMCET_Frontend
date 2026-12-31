@@ -376,3 +376,47 @@
     padding: 26px 21px 20px;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nimcet-packages {
+  background: #141210;
+  color: #ffe3c3;
+}
+
+html[data-theme="dark"] .package-card,
+html[data-theme="dark"] .packages-bottom {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .package-card.popular-package {
+  background: #2a2119;
+  border-color: #f59e0b;
+}
+
+html[data-theme="dark"] .package-includes,
+html[data-theme="dark"] .benefit-symbol,
+html[data-theme="dark"] .include-icon {
+  background: rgba(255, 227, 195, 0.08);
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.24);
+}
+
+html[data-theme="dark"] .package-button {
+  background: #b45309;
+  color: #ffffff;
+  border-color: #b45309;
+}
+
+html[data-theme="dark"] .package-divider {
+  background: rgba(255, 227, 195, 0.2);
+}
+
+html[data-theme="dark"] .pdf-icon {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+}

@@ -35,6 +35,7 @@ interface PurchaseItem {
   test_series_detail: {
     id: number;
     title: string;
+    slug: string;
     total_tests: number;
   };
 }
@@ -433,14 +434,22 @@ export default function StudentDashboard({
                 {purchases.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl border-2 border-[#171717] bg-[#ffe3c3]/60 p-4"
+                    className="flex flex-col justify-between gap-3 rounded-xl border-2 border-[#171717] bg-[#ffe3c3]/60 p-4"
                   >
-                    <div className="font-bold text-[#171717]">
-                      {item.test_series_detail.title}
+                    <div>
+                      <div className="font-bold text-[#171717]">
+                        {item.test_series_detail.title}
+                      </div>
+                      <div className="mt-1 font-mono text-xs text-[#171717]/75">
+                        {item.test_series_detail.total_tests} CBT Tests
+                      </div>
                     </div>
-                    <div className="mt-1 font-mono text-xs text-[#171717]/75">
-                      {item.test_series_detail.total_tests} CBT Tests
-                    </div>
+                    <Link
+                      href={`/test-series/${item.test_series_detail.slug}`}
+                      className="inline-flex w-fit items-center rounded-lg border-2 border-[#171717] bg-[#171717] px-3.5 py-1.5 text-xs font-bold text-[#ffe3c3] transition hover:border-[#b45309] hover:bg-[#b45309]"
+                    >
+                      Start Test →
+                    </Link>
                   </div>
                 ))}
               </div>

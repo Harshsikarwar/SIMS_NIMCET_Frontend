@@ -46,7 +46,7 @@ export default function Header() {
     setMenuOpen(false);
   };
 
-  // Check authentication
+  // Check authentication and listen for auth events
   useEffect(() => {
     let active = true;
 
@@ -55,10 +55,8 @@ export default function Header() {
 
       if (!active) return;
 
-      if (result.authenticated === true) {
-        setIsAuthenticated(true);
-      } else if (result.authenticated === false) {
-        setIsAuthenticated(false);
+      if (result.authenticated !== null) {
+        setIsAuthenticated(result.authenticated);
       }
 
       setAuthLoading(false);
@@ -66,25 +64,25 @@ export default function Header() {
 
     verifyAuth();
 
-    // Listen for successful login
     const handleLoginSuccess = () => {
       setIsAuthenticated(true);
       setAuthLoading(false);
     };
 
-    // Listen for successful logout
     const handleLogoutSuccess = () => {
       setIsAuthenticated(false);
       setAuthLoading(false);
     };
 
     window.addEventListener("login-success", handleLoginSuccess);
+    window.addEventListener("auth-changed", handleLoginSuccess);
     window.addEventListener("logout-success", handleLogoutSuccess);
 
     return () => {
       active = false;
 
       window.removeEventListener("login-success", handleLoginSuccess);
+      window.removeEventListener("auth-changed", handleLoginSuccess);
       window.removeEventListener("logout-success", handleLogoutSuccess);
     };
   }, []);
@@ -101,6 +99,7 @@ export default function Header() {
       const response = await fetch(`${API_URL}/api/auth/logout/`, {
         method: "POST",
         credentials: "include",
+        cache: "no-store",
         headers: {
           "Content-Type": "application/json",
           ...(csrfToken && {
@@ -118,7 +117,7 @@ export default function Header() {
 
       closeMenu();
 
-      router.replace("/");
+      router.replace("/auth/login");
       router.refresh();
     } catch (error) {
       console.error("Logout failed:", error);
@@ -132,34 +131,6 @@ export default function Header() {
       setLogoutLoading(false);
     }
   };
-
-  useEffect(() => {
-    const handleAuthChanged = () => {
-      setIsAuthenticated(true);
-      setAuthLoading(false);
-    };
-
-    const handleLogoutSuccess = () => {
-      setIsAuthenticated(false);
-      setAuthLoading(false);
-    };
-
-    window.addEventListener("auth-changed", handleAuthChanged);
-    window.addEventListener("logout-success", handleLogoutSuccess);
-
-    checkAuth().then((result) => {
-      if (result.authenticated !== null) {
-        setIsAuthenticated(result.authenticated);
-      }
-
-      setAuthLoading(false);
-    });
-
-  return () => {
-    window.removeEventListener("auth-changed", handleAuthChanged);
-    window.removeEventListener("logout-success", handleLogoutSuccess);
-  };
-}, []);
 
   return (
     <header className="sims-header">

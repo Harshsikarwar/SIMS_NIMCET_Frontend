@@ -164,7 +164,7 @@ html[data-theme="dark"] {
 .ts-card-banner {
   position: relative;
   display: flex;
-  height: 8.25rem;
+  height: 5.5rem;
   width: 100%;
   align-items: center;
   justify-content: center;
@@ -244,6 +244,38 @@ html[data-theme="dark"] {
 }
 
 /* Embedded CBT tests list inside a TestSeries card */
+/* See more / See less collapsible details toggle */
+.ts-details-toggle {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.625rem;
+  border: 1.5px dashed var(--ts-border);
+  background: var(--ts-row-bg);
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ts-ink);
+  transition: background-color 0.16s ease;
+}
+
+.ts-details-toggle:hover {
+  background: var(--ts-accent-soft);
+}
+
+.ts-details-arrow {
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ts-details-arrow--open {
+  transform: rotate(180deg);
+}
+
 .ts-tests-toggle {
   display: flex;
   width: 100%;
@@ -384,7 +416,7 @@ html[data-theme="dark"] .ts-cta--free {
 
 /* Skeleton Loader */
 .ts-skeleton {
-  height: 22rem;
+  height: 15.5rem;
   border-radius: 1rem;
   border: 2px solid var(--ts-border);
   background: linear-gradient(
@@ -524,93 +556,27 @@ html[data-theme="dark"] .ts-cta--free {
 }
 
 /* =========================================================================
-   Responsive Card Slider (mobile/tablet scroll-snap, desktop grid)
+   Responsive Card Grid (no horizontal slider)
    ========================================================================= */
 
-.ts-slider-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+.ts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.25rem;
 }
 
-.ts-slider-btn {
-  display: inline-flex;
-  height: 2rem;
-  width: 2rem;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 2px solid var(--ts-border);
-  background: var(--ts-surface);
-  color: var(--ts-ink);
-  font-size: 0.9rem;
-  font-weight: 800;
-  box-shadow: 2px 2px 0 var(--ts-shadow);
-  transition: transform 0.14s ease, background-color 0.14s ease;
-}
-
-.ts-slider-btn:hover {
-  background: var(--ts-accent-soft);
-  transform: translateY(-1px);
-}
-
-.ts-slider-track {
-  display: flex;
-  gap: 1.15rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 0.25rem 0.25rem 0.9rem;
-  margin: 0 -0.25rem;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ts-accent) transparent;
-}
-
-.ts-slider-track > .ts-card {
-  flex: 0 0 86%;
-  max-width: 22rem;
-  scroll-snap-align: start;
-}
-
-@media (min-width: 560px) {
-  .ts-slider-track > .ts-card {
-    flex: 0 0 47%;
-    max-width: none;
+@media (min-width: 640px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
-@media (min-width: 900px) {
-  .ts-slider-controls--mobile {
-    display: none;
-  }
-  .ts-slider-track {
-    display: grid;
+@media (min-width: 1024px) {
+  .ts-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
-    overflow-x: visible;
-    padding: 0;
-    margin: 0;
-  }
-  .ts-slider-track > .ts-card {
-    flex: unset;
-    max-width: none;
-  }
-}
-
-/* When more than 3 series on desktop, stay a smooth horizontal slider */
-.ts-slider-track--scroll {
-  display: flex !important;
-  gap: 1.5rem;
-  overflow-x: auto !important;
-  scroll-snap-type: x mandatory;
-  padding: 0.25rem 0.25rem 1rem !important;
-}
-
-@media (min-width: 900px) {
-  .ts-slider-track--scroll > .ts-card {
-    flex: 0 0 32%;
   }
 }
 
@@ -732,6 +698,7 @@ html[data-theme="dark"] .ts-cta--free {
     stroke-dashoffset: 0 !important;
   }
   .ts-card,
+  .ts-details-arrow,
   .ts-tests-drawer,
   .ts-tests-chevron,
   .ts-cta,

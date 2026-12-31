@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import TestSeriesCard, { MockTestItem, TestSeriesItem } from "./TestSeriesCard";
 import EnrollModal from "./EnrollModal";
@@ -24,17 +24,6 @@ export default function TestSeriesList() {
   const [activeEnrollSeriesId, setActiveEnrollSeriesId] = useState<number | null>(
     null
   );
-  const sliderRef = useRef<HTMLDivElement | null>(null);
-
-  function scrollSlider(direction: "prev" | "next") {
-    const el = sliderRef.current;
-    if (!el) return;
-    const step = Math.max(260, Math.round(el.clientWidth * 0.8));
-    el.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
-  }
 
   useEffect(() => {
     let active = true;
@@ -208,36 +197,9 @@ export default function TestSeriesList() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="ts-count-tag">
-            {displaySeries.length} Series available
-          </span>
-
-          {displaySeries.length > 1 && (
-            <div
-              className={`ts-slider-controls ${
-                displaySeries.length <= 3 ? "ts-slider-controls--mobile" : ""
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => scrollSlider("prev")}
-                aria-label="Scroll test series left"
-                className="ts-slider-btn"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollSlider("next")}
-                aria-label="Scroll test series right"
-                className="ts-slider-btn"
-              >
-                →
-              </button>
-            </div>
-          )}
-        </div>
+        <span className="ts-count-tag">
+          {displaySeries.length} Series available
+        </span>
       </div>
 
       {displaySeries.length === 0 ? (
@@ -249,12 +211,7 @@ export default function TestSeriesList() {
           </p>
         </div>
       ) : (
-        <div
-          ref={sliderRef}
-          className={`ts-slider-track ${
-            displaySeries.length > 3 ? "ts-slider-track--scroll" : ""
-          }`}
-        >
+        <div className="ts-grid">
           {displaySeries.map(({ series, tests }, index) => (
             <TestSeriesCard
               key={series.id}

@@ -1049,3 +1049,52 @@
     transform: none;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .about-sims {
+  --ab-bg: #141210;
+  --ab-ink: #ffe3c3;
+  --ab-title: #fbbf24;
+  --ab-muted: rgba(255, 227, 195, 0.78);
+  --ab-accent: #f59e0b;
+  --ab-card: #1f1b18;
+  background: var(--ab-bg);
+  color: var(--ab-ink);
+}
+
+html[data-theme="dark"] .ab-bg span,
+html[data-theme="dark"] .ab-bg span.is-code {
+  color: rgba(255, 227, 195, 0.08);
+}
+
+html[data-theme="dark"] .ab-heading > p {
+  color: var(--ab-muted);
+}
+
+html[data-theme="dark"] .ab-logo {
+  border-color: rgba(255, 227, 195, 0.35);
+  box-shadow: 4px 4px 0 #0a0908;
+}
+
+html[data-theme="dark"] .ab-card,
+html[data-theme="dark"] .ab-tree,
+html[data-theme="dark"] .ab-selected {
+  background: #1f1b18;
+  color: var(--ab-ink);
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .ab-button-light,
+html[data-theme="dark"] .ab-button-light:hover,
+html[data-theme="dark"] .ab-orbit b,
+html[data-theme="dark"] .ab-legend button,
+html[data-theme="dark"] .ab-legend button:hover,
+html[data-theme="dark"] .ab-contact-icon,
+html[data-theme="dark"] .ab-map {
+  background: #1f1b18 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}

@@ -635,3 +635,51 @@
     transform: none;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nimcet-catalog {
+  background: #141210;
+  color: #ffe3c3;
+}
+
+html[data-theme="dark"] .catalog-bg span,
+html[data-theme="dark"] .catalog-bg span.is-code {
+  color: rgba(255, 227, 195, 0.08);
+}
+
+html[data-theme="dark"] .catalog-card {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+  box-shadow: 6px 6px 0 #0a0908;
+}
+
+html[data-theme="dark"] .catalog-card.is-featured {
+  background: #2a2119;
+  border-color: #f59e0b;
+}
+
+html[data-theme="dark"] .catalog-icon,
+html[data-theme="dark"] .catalog-tag,
+html[data-theme="dark"] .catalog-code {
+  background: rgba(255, 227, 195, 0.08);
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.26);
+}
+
+html[data-theme="dark"] .catalog-button {
+  background: #b45309;
+  color: #ffffff;
+  border-color: #b45309;
+}
+
+html[data-theme="dark"] .catalog-card:hover,
+html[data-theme="dark"] .catalog-card.is-featured .catalog-icon,
+html[data-theme="dark"] .catalog-card.is-featured .catalog-code {
+  background: #2a2119 !important;
+  color: #fbbf24 !important;
+  border-color: rgba(255, 227, 195, 0.3) !important;
+}

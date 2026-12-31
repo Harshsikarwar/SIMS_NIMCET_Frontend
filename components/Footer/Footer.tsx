@@ -49,7 +49,12 @@ const otherSites = [
   {
     label: "GATE Exam Site",
     note: "GATE preparation by SIMS",
-    href: "https://your-gate-website.com",
+    href: "https://www.simsgateacademy.com/",
+  },
+  {
+    label: "SIMS Raipur Tech",
+    note: "Get internship in SIMS",
+    href: "https://www.simsraipurtech.com/",
   },
 ];
 

@@ -110,7 +110,7 @@ export default function DocumentImportCard({
             Build CBT from Document
           </h2>
           <p className="text-xs text-[#171717]/75 sm:text-sm">
-            Upload a question paper (PDF, DOCX, TXT, CSV, or photo). Gemini reads
+            Upload a question paper (PDF, DOCX, TXT, CSV, or photo). OpenAI reads
             every question, option, and answer and fills the editor below.
           </p>
         </div>

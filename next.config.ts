@@ -10,6 +10,8 @@ const backendUrl = (
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
+    proxyTimeout: 180_000,
+    proxyClientMaxBodySize: "20mb",
   },
 
   cacheComponents: true,

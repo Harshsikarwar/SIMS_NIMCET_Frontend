@@ -1029,3 +1029,47 @@
     display: none;
   }
 }
+
+
+/* =========================================================================
+   Dark Theme
+   ========================================================================= */
+html[data-theme="dark"] .nimcet-offerings {
+  background: #141210;
+  color: #ffe3c3;
+}
+
+html[data-theme="dark"] .offerings-bg span {
+  color: rgba(255, 227, 195, 0.08);
+}
+
+html[data-theme="dark"] .offering-card,
+html[data-theme="dark"] .offerings-highlight {
+  background: #1f1b18;
+  color: #ffe3c3;
+  border-color: rgba(255, 227, 195, 0.28);
+}
+
+html[data-theme="dark"] .offerings-eyebrow,
+html[data-theme="dark"] .highlight-label,
+html[data-theme="dark"] .highlight-number {
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .enquiry-section,
+html[data-theme="dark"] .demo-highlight,
+html[data-theme="dark"] .test-card,
+html[data-theme="dark"] .formula-ticker,
+html[data-theme="dark"] .offering-card:hover,
+html[data-theme="dark"] .test-card:hover {
+  background: #1f1b18 !important;
+  color: #ffe3c3 !important;
+  border-color: rgba(255, 227, 195, 0.28) !important;
+}
+
+html[data-theme="dark"] .offering-icon,
+html[data-theme="dark"] .offering-icon.orange {
+  background: #2a2119 !important;
+  color: #fbbf24 !important;
+  border-color: rgba(255, 227, 195, 0.3) !important;
+}
